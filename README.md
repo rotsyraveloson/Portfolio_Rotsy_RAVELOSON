@@ -46,7 +46,7 @@ Les tests vérifient l’alignement des slugs et catégories entre les langues.
 
 ## Formulaire Web3Forms
 
-1. Créer/configurer un formulaire dans [Web3Forms](https://web3forms.com/) avec l’adresse de réception `rotsyevahraveloson@gmail.com` et l’URL `https://rotsyraveloson.github.io/Portfolio_Rotsy_RAVELOSON/`.
+1. Créer/configurer un formulaire dans [Web3Forms](https://web3forms.com/) avec l’adresse de réception `rotsyevahraveloson@gmail.com` et l’URL `https://rotsyraveloson.github.io/`.
 2. Copier la clé d’accès fournie dans `.env` sous `PUBLIC_WEB3FORMS_KEY`.
 3. Pour GitHub Pages, ajouter cette clé dans **Settings → Secrets and variables → Actions** sous le nom `PUBLIC_WEB3FORMS_KEY`. Le workflow la fournit au build. La clé `PUBLIC_` est intégrée au JavaScript livré au navigateur, conformément au modèle Web3Forms.
 4. Tester avec une soumission réelle et confirmer la réception dans la boîte email. Sans clé valide, le formulaire n’affiche pas de succès et propose un lien email de secours.
@@ -55,24 +55,24 @@ Le formulaire transmet nom, email, objet, message et consentement, et inclut un 
 
 ## URL canonique et SEO
 
-`SITE_URL` est l’origine du site, ici `https://rotsyraveloson.github.io`. Pour GitHub Pages, `PAGES_BASE` vaut `/Portfolio_Rotsy_RAVELOSON`; le workflow configure ces deux valeurs. Elles servent à Astro, au sitemap, aux URL canoniques, aux alternates et aux données structurées.
+`SITE_URL` est l’origine du site, ici `https://rotsyraveloson.github.io`. Pour le site utilisateur GitHub Pages, `PAGES_BASE` vaut `/`; le workflow configure ces deux valeurs. Elles servent à Astro, au sitemap, aux URL canoniques, aux alternates et aux données structurées.
 
 Le build génère `sitemap-index.xml` et `robots.txt`. L’image Open Graph fournie est `public/images/og-cover.svg` (1200 × 630); mettre à jour ses dimensions ou métadonnées ensemble si elle est remplacée.
 
 ## Déploiement sur GitHub Pages
 
-Le dépôt doit être public avec GitHub Free. Le workflow `.github/workflows/deploy.yml` vérifie le projet, construit le site et le publie après chaque push sur `main`. L’adresse prévue est `https://rotsyraveloson.github.io/Portfolio_Rotsy_RAVELOSON/`.
+Le dépôt doit être public avec GitHub Free et s’appeler `rotsyraveloson.github.io`. Le workflow `.github/workflows/deploy.yml` vérifie le projet, construit le site et le publie après chaque push sur `main`. L’adresse prévue est `https://rotsyraveloson.github.io/`.
 
 1. Dans **Settings → Pages**, choisir **GitHub Actions** comme source de publication.
 2. Dans **Settings → Secrets and variables → Actions**, créer le secret `PUBLIC_WEB3FORMS_KEY` avec la clé obtenue auprès de Web3Forms.
 3. Fusionner les changements dans `main` ou lancer le workflow depuis l’onglet **Actions**.
-4. Après le déploiement, vérifier les pages `/fr/`, `/en/`, une étude de cas dans chaque langue, `/robots.txt` et `/sitemap-index.xml` sous le préfixe du dépôt. Envoyer un message de test et confirmer sa réception.
+4. Après le déploiement, vérifier les pages `/fr/`, `/en/`, une étude de cas dans chaque langue, `/robots.txt` et `/sitemap-index.xml`. Envoyer un message de test et confirmer sa réception.
 
 ## Google Search Console
 
 1. Ajouter et vérifier la propriété de domaine ou d’URL dans [Google Search Console](https://search.google.com/search-console/).
-2. Après le déploiement, soumettre `https://rotsyraveloson.github.io/Portfolio_Rotsy_RAVELOSON/sitemap-index.xml`.
-3. Contrôler l’inspection des URL `/fr/` et `/en/` sous le préfixe du dépôt, les URL canoniques et les erreurs d’indexation.
+2. Après le déploiement, soumettre `https://rotsyraveloson.github.io/sitemap-index.xml`.
+3. Contrôler l’inspection des URL `/fr/` et `/en/`, les URL canoniques et les erreurs d’indexation.
 
 ## Informations à compléter
 
