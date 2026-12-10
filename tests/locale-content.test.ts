@@ -14,4 +14,15 @@ describe('bilingual portfolio content', () => {
       expect(en.projects[index]?.categories).toEqual(frenchProject.categories);
     }
   });
+
+  it('provides complete project details without TODO placeholders in both locales', () => {
+    for (const project of [...fr.projects, ...en.projects]) {
+      expect(project.technologies.length).toBeGreaterThan(0);
+      expect(
+        [project.summary, project.context, project.need, project.role, project.solution, project.outcome]
+          .every((detail) => detail.trim().length > 0)
+      ).toBe(true);
+      expect(JSON.stringify(project)).not.toContain('TODO');
+    }
+  });
 });

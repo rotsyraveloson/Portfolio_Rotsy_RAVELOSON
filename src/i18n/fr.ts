@@ -12,7 +12,7 @@ export const fr: PortfolioContent = {
   email: 'rotsyevahraveloson@gmail.com',
   linkedin: 'https://www.linkedin.com/in/rotsyevah',
   github: 'https://github.com/rotsyraveloson',
-  resumeUrl: 'TODO',
+  resumeUrl: '/cv/cv_Rotsy_RAVELOSON.pdf',
   tagline:
     'J’aligne la stratégie et le code. Je comprends le métier, je traduis les besoins en spécifications claires, puis je conçois des solutions web qui y répondent.',
   navigation: {
@@ -52,7 +52,7 @@ export const fr: PortfolioContent = {
     aboutHeading: 'Comprendre le besoin. Construire la réponse.',
     aboutBody:
       'Professionnelle du digital à la croisée du développement logiciel, de l’analyse fonctionnelle et du management de projets technologiques. J’interviens sur tout le cycle de vie d’un projet : analyse des besoins, conception, coordination des équipes, développement et déploiement. Je m’intéresse particulièrement à l’automatisation des processus, à l’intelligence artificielle et à la transformation digitale.',
-    portraitPlaceholder: 'Photo de Rotsy — TODO : ajouter votre portrait',
+    portraitPlaceholder: 'Photo de Rotsy',
     expertiseEyebrow: 'Du besoin au produit',
     expertiseTitle: 'Trois façons de faire avancer un projet.',
     pillars: [
@@ -200,7 +200,6 @@ export const fr: PortfolioContent = {
       management: 'Pilotage'
     },
     projectCta: 'Voir l’étude de cas',
-    projectTodo: 'Informations détaillées à compléter — TODO',
     contactEyebrow: 'Parlons de votre projet',
     contactTitle: 'Une idée à faire avancer ?',
     contactIntro:
@@ -264,7 +263,7 @@ export const fr: PortfolioContent = {
     {
       role: 'Co-fondatrice & Chief Operating Officer',
       organization: 'Lavanty.online',
-      period: 'Dates à confirmer — TODO',
+      period: '2024 – aujourd’hui',
       bullets: [
         'Structuration et développement d’une marketplace digitale',
         'Transformation de la vision en objectifs opérationnels',
@@ -273,60 +272,107 @@ export const fr: PortfolioContent = {
       ]
     }
   ],
-  projects: [
-    {
-      slug: 'plateforme-apprentissage',
-      title: 'Plateforme d’apprentissage en ligne',
-      categories: ['management', 'development'],
-      summary:
-        'Pilotage du développement d’une plateforme réunissant cours, évaluations, abonnements et paiements.',
-      context:
-        'NS Languages a digitalisé son offre avec une plateforme d’apprentissage en ligne.',
-      need:
-        'TODO — préciser le besoin initial publiable, sans information interne ou confidentielle.',
-      role:
-        'Pilotage du développement, recueil des besoins et coordination de la conception et du développement.',
-      solution:
-        'La plateforme comprend la gestion des cours, des évaluations, des abonnements et des paiements, ainsi que des fonctionnalités pédagogiques interactives et une assistance par IA.',
-      technologies: ['TODO — technologies à confirmer'],
-      outcome:
-        'La contribution à la digitalisation de l’offre a accompagné le doublement du chiffre d’affaires de l’école sur la période.'
-    },
-    {
-      slug: 'orchestration-processus',
-      title: 'Plateforme d’orchestration des processus métiers',
-      categories: ['analysis', 'development'],
-      summary:
-        'Conception et développement d’une plateforme d’orchestration et de supervision des processus métiers.',
-      context:
-        'Projet réalisé lors d’un stage à la Direction des Systèmes d’Information d’Orange Madagascar.',
-      need:
-        'Superviser et suivre l’exécution des processus métiers.',
-      role:
-        'Analyse et modélisation BPMN, développement backend et frontend, exécution, supervision et suivi des processus.',
-      solution:
-        'Participation à la conception de la plateforme et exploration de l’IA pour détecter les anomalies et prédire les délais.',
-      technologies: ['TODO — technologies à confirmer'],
-      outcome: 'TODO — résultat publiable à confirmer.'
-    },
-    {
-      slug: 'lavanty-marketplace',
-      title: 'Lavanty.online — marketplace digitale',
-      categories: ['management', 'analysis'],
-      summary:
-        'Structuration et développement d’une marketplace, du cadrage opérationnel à l’expérience produit.',
-      context:
-        'Marketplace digitale cofondée par Rotsy Evah Raveloson.',
-      need:
-        'TODO — préciser le besoin utilisateur publiable.',
-      role:
-        'Co-fondatrice et Chief Operating Officer : objectifs opérationnels, coordination, processus et indicateurs.',
-      solution:
-        'Contribution au produit, à l’expérience utilisateur et aux solutions de paiement.',
-      technologies: ['TODO — technologies à confirmer'],
-      outcome: 'TODO — résultat publiable à confirmer.'
-    }
-  ],
+
+projects: [
+  {
+    slug: 'plateforme-apprentissage',
+    title: 'Plateforme d’apprentissage en ligne',
+    categories: ['management', 'development'],
+    summary:
+      'Pilotage du développement d’une plateforme e-learning réunissant gestion pédagogique, cours multimédias, évaluations, abonnements, paiements et assistance par intelligence artificielle.',
+    context:
+      'NS Languages souhaitait digitaliser son offre de formation et proposer un environnement d’apprentissage accessible en ligne.',
+    need:
+      'Centraliser la gestion des apprenants, des enseignants, des formations et des inscriptions, tout en digitalisant le suivi pédagogique et les paiements. L’objectif était de proposer une expérience d’apprentissage flexible et accessible à distance.',
+    role:
+      'Cheffe de projet IT : pilotage du projet, recueil et formalisation des besoins, définition des fonctionnalités, coordination de la conception et du développement, structuration des parcours utilisateurs et suivi de la réalisation technique.',
+    solution:
+      'Développement d’une plateforme e-learning comprenant la gestion des cours avec contenus vidéo, audio et PDF, les espaces apprenants et enseignants, le choix de l’enseignant par session, les séances d’accompagnement via WhatsApp deux fois par semaine, les abonnements, les paiements et un chatbot d’assistance basé sur l’IA.',
+    technologies: [
+      'PHP',
+      'Symfony',
+      'Doctrine ORM',
+      'Twig',
+      'JavaScript',
+      'HTML5',
+      'CSS3',
+      'MySQL',
+      'REST API',
+      'Composer',
+      'Git',
+      'GitHub',
+      'Postman',
+      'Intégration IA',
+      'Intégration de services de paiement'
+    ],
+    outcome:
+      'Contribution à la transformation digitale de l’école et à l’évolution de son modèle de formation. Le chiffre d’affaires de l’établissement a doublé durant la période du projet, de février à septembre 2026.'
+  },
+  {
+    slug: 'orchestration-processus',
+    title: 'Plateforme d’orchestration des processus métiers',
+    categories: ['analysis', 'development'],
+    summary:
+      'Conception et développement d’une plateforme intelligente de modélisation, d’exécution, d’orchestration et de supervision des processus métiers.',
+    context:
+      'Projet réalisé au sein de la Direction des Systèmes d’Information d’Orange Madagascar dans le cadre de mon stage de fin d’études.',
+    need:
+      'Proposer un environnement centralisé permettant de modéliser les processus métiers, d’orchestrer leur exécution et de suivre leurs instances. Le projet visait également à améliorer la visibilité sur les activités, faciliter la détection des anomalies et anticiper les retards grâce à l’analyse intelligente des données.',
+    role:
+      'Stagiaire en développement logiciel : analyse des besoins, modélisation BPMN, conception technique, développement backend et frontend, intégration du moteur d’exécution des processus, supervision des instances et exploration de fonctionnalités prédictives basées sur le Machine Learning.',
+    solution:
+      'Développement d’une plateforme BPM intégrant la modélisation et l’exécution des workflows BPMN, la gestion et le suivi des instances de processus, un système d’événements avec Kafka, un tableau de bord de supervision et des fonctionnalités d’analyse intelligente. Le volet IA explore la détection d’anomalies avec Isolation Forest et la prédiction des délais avec des modèles de Machine Learning.',
+    technologies: [
+      'Java 17',
+      'Quarkus 2.16.12.Final',
+      'Kogito 1.44.1.Final',
+      'Angular 21',
+      'TypeScript',
+      'Apache Kafka',
+      'PostgreSQL',
+      'Python',
+      'FastAPI',
+      'Scikit-learn',
+      'Isolation Forest',
+      'Random Forest',
+      'BPMN',
+      'REST API',
+      'Docker',
+      'Maven',
+      'Git'
+    ],
+    outcome:
+      'Conception et réalisation d’un prototype de plateforme unifiant modélisation BPMN, orchestration, supervision et exploration de capacités prédictives. Le projet a constitué le support de mon mémoire de Licence en Informatique.'
+  },
+  {
+    slug: 'lavanty-marketplace',
+    title: 'Lavanty.online — Marketplace digitale',
+    categories: ['management', 'analysis'],
+    summary:
+      'Co-conception et développement d’une marketplace d’enchères en ligne, combinant stratégie produit, expérience utilisateur, architecture web et solutions de paiement.',
+    context:
+      'Lavanty.online est une marketplace digitale cofondée avec l’ambition de faciliter les échanges entre vendeurs et acheteurs à travers un système de ventes aux enchères en ligne.',
+    need:
+      'Créer une plateforme de commerce digital permettant aux vendeurs de publier leurs articles et aux acheteurs de participer à des enchères en ligne. La solution devait structurer les interactions entre utilisateurs, gérer les transactions et offrir une expérience d’enchères fluide.',
+    role:
+      'Co-fondatrice et Chief Operating Officer : structuration opérationnelle, définition des objectifs, coordination des équipes, organisation des processus et suivi des indicateurs. Implication technique dans la conception UX/UI, le développement de la plateforme, l’intégration des paiements et le déploiement.',
+    solution:
+      'Développement d’une marketplace comprenant les espaces acheteurs et vendeurs, la publication et la gestion des annonces, les enchères en ligne, les mécanismes d’enchères automatiques, la prolongation des ventes selon les règles définies, un système de crédits internes appelé Krédi et l’intégration de solutions de paiement, notamment l’étude de l’intégration MVola.',
+    technologies: [
+      'JavaScript',
+      'Node.js',
+      'React',
+      'HTML5',
+      'CSS3',
+      'REST API',
+      'npm',
+      'Git',
+      'Intégration de solutions de paiement'
+    ],
+    outcome:
+      'Contribution à la conception, au développement et à la structuration opérationnelle d’un produit marketplace, depuis la vision initiale jusqu’à la réalisation de ses fonctionnalités et mécanismes transactionnels.'
+  }
+],
   footer: {
     privacy: 'Confidentialité',
     rights: 'Tous droits réservés.',
@@ -358,7 +404,6 @@ export const fr: PortfolioContent = {
     role: 'Mon rôle',
     solution: 'Solution',
     technologies: 'Technologies',
-    outcome: 'Résultat',
-    todo: 'À compléter — TODO'
+    outcome: 'Résultat'
   }
 };
