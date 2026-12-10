@@ -87,7 +87,6 @@ export interface PortfolioContent {
     projectsTitle: string;
     projectFilters: Record<'all' | ProjectCategory, string>;
     projectCta: string;
-    projectTodo: string;
     contactEyebrow: string;
     contactTitle: string;
     contactIntro: string;
@@ -137,6 +136,5 @@ export interface PortfolioContent {
     solution: string;
     technologies: string;
     outcome: string;
-    todo: string;
   };
 }

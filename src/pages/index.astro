@@ -1,4 +1,7 @@
 ---
+import { withBase } from '../utils/site-path';
+
+const frenchHome = withBase('/fr/');
 ---
 
 <!doctype html>
@@ -6,13 +9,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="refresh" content="0;url=/fr/" />
+    <meta http-equiv="refresh" content={`0;url=${frenchHome}`} />
     <title>Rotsy Evah Raveloson</title>
   </head>
   <body>
     <main>
       <h1>Rotsy Evah Raveloson</h1>
-      <p>Redirection vers la version française — <a href="/fr/">continuer</a>.</p>
+      <p>Redirection vers la version française — <a href={frenchHome}>continuer</a>.</p>
     </main>
   </body>
 </html>

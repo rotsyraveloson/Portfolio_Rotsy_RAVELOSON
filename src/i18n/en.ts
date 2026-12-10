@@ -12,7 +12,7 @@ export const en: PortfolioContent = {
   email: 'rotsyevahraveloson@gmail.com',
   linkedin: 'https://www.linkedin.com/in/rotsyevah',
   github: 'https://github.com/rotsyraveloson',
-  resumeUrl: 'TODO',
+  resumeUrl: '/cv/cv_Rotsy_RAVELOSON.pdf',
   tagline:
     'I connect strategy and code. I understand the business, turn needs into clear specifications, then design web solutions that address them.',
   navigation: {
@@ -52,7 +52,7 @@ export const en: PortfolioContent = {
     aboutHeading: 'Understand the need. Build the response.',
     aboutBody:
       'A digital professional working at the intersection of software development, business analysis and technology project management. I contribute throughout a project lifecycle: needs analysis, design, team coordination, development and deployment. I am particularly interested in process automation, artificial intelligence and digital transformation.',
-    portraitPlaceholder: 'Photo of Rotsy — TODO: add your portrait',
+    portraitPlaceholder: 'Photo of Rotsy',
     expertiseEyebrow: 'From need to product',
     expertiseTitle: 'Three ways to move a project forward.',
     pillars: [
@@ -200,7 +200,6 @@ export const en: PortfolioContent = {
       management: 'Delivery'
     },
     projectCta: 'View case study',
-    projectTodo: 'More details to be added — TODO',
     contactEyebrow: 'Let’s talk about your project',
     contactTitle: 'Have an idea to move forward?',
     contactIntro:
@@ -264,7 +263,7 @@ export const en: PortfolioContent = {
     {
       role: 'Co-founder & Chief Operating Officer',
       organization: 'Lavanty.online',
-      period: 'Dates to confirm — TODO',
+      period: '2024 – Present',
       bullets: [
         'Structured and developed a digital marketplace',
         'Translated the vision into operational objectives',
@@ -279,49 +278,98 @@ export const en: PortfolioContent = {
       title: 'Online learning platform',
       categories: ['management', 'development'],
       summary:
-        'Led development of a platform for courses, assessments, subscriptions and payments.',
+        'Led the development of an e-learning platform bringing together learning management, multimedia courses, assessments, subscriptions, payments and AI-powered support.',
       context:
-        'NS Languages digitalized its offering through an online learning platform.',
+        'NS Languages wanted to digitize its training offering and provide an accessible online learning environment.',
       need:
-        'TODO — add the publishable initial need without disclosing internal or confidential information.',
+        'Centralize the management of learners, teachers, courses and registrations while digitizing learning progress tracking and payments. The goal was to offer a flexible learning experience accessible remotely.',
       role:
-        'Led development, gathered requirements and coordinated design and engineering.',
+        'IT Project Manager: led the project, gathered and documented requirements, defined features, coordinated design and development, structured user journeys and tracked technical delivery.',
       solution:
-        'The platform brings together course, assessment, subscription and payment management, with interactive learning features and AI assistance.',
-      technologies: ['TODO — confirm technologies'],
+        'Developed an e-learning platform with video, audio and PDF course content; learner and teacher spaces; instructor selection for each session; support sessions via WhatsApp twice a week; subscriptions and payments; and an AI-powered support chatbot.',
+      technologies: [
+        'PHP',
+        'Symfony',
+        'Doctrine ORM',
+        'Twig',
+        'JavaScript',
+        'HTML5',
+        'CSS3',
+        'MySQL',
+        'REST API',
+        'Composer',
+        'Git',
+        'GitHub',
+        'Postman',
+        'AI integration',
+        'Payment service integration'
+      ],
       outcome:
-        'The contribution to digitalizing the school’s offering accompanied a doubling of its revenue during the period.'
+        'Contributed to the school’s digital transformation and the evolution of its training model. The institution’s revenue doubled during the project period, from February to September 2026.'
     },
     {
       slug: 'orchestration-processus',
       title: 'Business process orchestration platform',
       categories: ['analysis', 'development'],
       summary:
-        'Contributed to the design and development of a business process orchestration and monitoring platform.',
+        'Designed and developed an intelligent platform for modelling, executing, orchestrating and monitoring business processes.',
       context:
-        'Project completed during an internship with Orange Madagascar’s Information Systems Department.',
-      need: 'Monitor and track the execution of business processes.',
+        'Project carried out within Orange Madagascar’s Information Systems Department as part of my final-year internship.',
+      need:
+        'Provide a centralized environment to model business processes, orchestrate their execution and track process instances. The project also aimed to improve activity visibility, make anomalies easier to detect and anticipate delays through intelligent data analysis.',
       role:
-        'Analyzed and modelled processes using BPMN; developed backend and frontend features; executed, monitored and tracked processes.',
+        'Software Development Intern: analyzed requirements, modelled processes with BPMN, contributed to technical design, developed backend and frontend features, integrated the process execution engine, monitored instances and explored predictive machine-learning features.',
       solution:
-        'Contributed to the platform design and explored AI approaches for anomaly detection and delay prediction.',
-      technologies: ['TODO — confirm technologies'],
-      outcome: 'TODO — confirm a result that can be shared publicly.'
+        'Developed a BPM platform integrating BPMN workflow modelling and execution, process instance management and tracking, a Kafka event system, a monitoring dashboard and intelligent analytics. The AI component explored anomaly detection with Isolation Forest and delay prediction using machine-learning models.',
+      technologies: [
+        'Java 17',
+        'Quarkus 2.16.12.Final',
+        'Kogito 1.44.1.Final',
+        'Angular 21',
+        'TypeScript',
+        'Apache Kafka',
+        'PostgreSQL',
+        'Python',
+        'FastAPI',
+        'Scikit-learn',
+        'Isolation Forest',
+        'Random Forest',
+        'BPMN',
+        'REST API',
+        'Docker',
+        'Maven',
+        'Git'
+      ],
+      outcome:
+        'Designed and built a platform prototype bringing together BPMN modelling, orchestration, monitoring and the exploration of predictive capabilities. The project formed the basis of my Bachelor’s thesis in Computer Science.'
     },
     {
       slug: 'lavanty-marketplace',
       title: 'Lavanty.online — digital marketplace',
       categories: ['management', 'analysis'],
       summary:
-        'Structured and developed a marketplace, from operational planning to product experience.',
-      context: 'Digital marketplace co-founded by Rotsy Evah Raveloson.',
-      need: 'TODO — add the publishable user need.',
+        'Co-designed and developed an online auction marketplace, combining product strategy, user experience, web architecture and payment solutions.',
+      context:
+        'Lavanty.online is a co-founded digital marketplace that aims to make it easier for sellers and buyers to connect through online auctions.',
+      need:
+        'Create an e-commerce platform where sellers can list items and buyers can take part in online auctions. The solution needed to structure interactions between users, handle transactions and provide a seamless bidding experience.',
       role:
-        'Co-founder and Chief Operating Officer: operational objectives, coordination, processes and performance indicators.',
+        'Co-founder and Chief Operating Officer: shaped operations, defined objectives, coordinated teams, organized processes and tracked performance indicators. Also contributed to UX/UI design, platform development, payment integration and deployment.',
       solution:
-        'Contributed to the product, user experience and payment solutions.',
-      technologies: ['TODO — confirm technologies'],
-      outcome: 'TODO — confirm a result that can be shared publicly.'
+        'Developed a marketplace with buyer and seller spaces, listing creation and management, online auctions, automatic bidding, auction extensions based on defined rules, an internal credit system called Krédi and payment solutions, including exploration of MVola integration.',
+      technologies: [
+        'JavaScript',
+        'Node.js',
+        'React',
+        'HTML5',
+        'CSS3',
+        'REST API',
+        'npm',
+        'Git',
+        'Payment solution integration'
+      ],
+      outcome:
+        'Contributed to the design, development and operational structuring of a marketplace product, from the initial vision through the delivery of its features and transaction mechanisms.'
     }
   ],
   footer: {
@@ -354,7 +402,6 @@ export const en: PortfolioContent = {
     role: 'My role',
     solution: 'Solution',
     technologies: 'Technologies',
-    outcome: 'Outcome',
-    todo: 'To be confirmed — TODO'
+    outcome: 'Outcome'
   }
 };

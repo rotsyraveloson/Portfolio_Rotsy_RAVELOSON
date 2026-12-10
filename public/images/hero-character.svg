@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="760" viewBox="0 0 640 760" fill="none">
+  <defs>
+    <linearGradient id="skin" x1="258" y1="170" x2="412" y2="455" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFE7D2"/>
+      <stop offset=".48" stop-color="#F1BFA3"/>
+      <stop offset="1" stop-color="#D88C87"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="197" y1="115" x2="462" y2="371" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B19BC7"/>
+      <stop offset=".42" stop-color="#55435F"/>
+      <stop offset="1" stop-color="#21182D"/>
+    </linearGradient>
+    <linearGradient id="jacket" x1="160" y1="460" x2="471" y2="744" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B5A1FF"/>
+      <stop offset=".52" stop-color="#7553CF"/>
+      <stop offset="1" stop-color="#4D337E"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="293" y1="470" x2="357" y2="691" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFEFA"/>
+      <stop offset="1" stop-color="#D8D0E2"/>
+    </linearGradient>
+    <linearGradient id="orb" x1="119" y1="104" x2="516" y2="570" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A17EE2" stop-opacity=".66"/>
+      <stop offset="1" stop-color="#D6F46B" stop-opacity=".08"/>
+    </linearGradient>
+    <radialGradient id="shadow" cx="0" cy="0" r="1" gradientTransform="matrix(0 45 -214 0 328 700)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#17121F" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#17121F" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft-shadow" x="85" y="75" width="478" height="694" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="17"/>
+    </filter>
+  </defs>
+  <ellipse cx="327" cy="704" rx="211" ry="43" fill="url(#shadow)"/>
+  <circle cx="322" cy="350" r="232" fill="url(#orb)" fill-opacity=".26"/>
+  <circle cx="322" cy="350" r="230.5" stroke="#E3D8F4" stroke-opacity=".19" stroke-width="3"/>
+  <circle cx="322" cy="350" r="190" stroke="#D6F46B" stroke-opacity=".22" stroke-width="1.5" stroke-dasharray="3 12"/>
+  <path d="M142 712c9-113 78-192 174-192s164 79 175 192H142Z" fill="#17121F" fill-opacity=".52" filter="url(#soft-shadow)"/>
+  <path d="M158 722c8-113 72-204 162-204 91 0 156 91 164 204H158Z" fill="url(#jacket)"/>
+  <path d="m268 509 52 49 51-49 61 48-39 165H255l-41-165 54-48Z" fill="url(#shirt)"/>
+  <path d="m269 510 51 49-41 64-48-66 38-47Zm102 0-51 49 41 64 48-66-38-47Z" fill="#D4C9E6"/>
+  <path d="m280 608 40-49 39 49-39 111-40-111Z" fill="#F0EAF2"/>
+  <path d="M274 414h92v116c0 25-20 45-46 45s-46-20-46-45V414Z" fill="url(#skin)"/>
+  <path d="M224 261c0-91 44-148 111-148 72 0 118 56 118 151v45c0 94-47 158-120 158-68 0-109-63-109-154v-52Z" fill="url(#skin)"/>
+  <path d="M218 301c-23-122 17-205 103-222 89-18 159 43 159 153 0 28-5 55-16 78-4-34-12-60-25-79-20-30-47-51-81-65-22 35-68 63-137 82-2 17-3 34-3 53Z" fill="url(#hair)"/>
+  <path d="M217 235c25-98 97-155 181-127 36 12 61 38 75 74-25-20-49-32-76-35-56-6-94 32-121 71-15 21-33 40-59 55v-38Z" fill="#D1C0E5" fill-opacity=".63"/>
+  <path d="M244 300c-17-12-31-8-34 7-4 18 7 39 28 44m198-51c17-12 31-8 34 7 4 18-7 39-28 44" stroke="#D9968C" stroke-width="12" stroke-linecap="round"/>
+  <path d="M281 336c9-8 20-8 29-1m62 1c9-8 20-8 29-1" stroke="#503D51" stroke-width="8" stroke-linecap="round"/>
+  <path d="M330 338c-3 23-8 40-15 52 8 7 18 9 30 5" stroke="#C77D78" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M300 419c18 15 43 15 62-1" stroke="#9E4F60" stroke-width="8" stroke-linecap="round"/>
+  <path d="M220 273c21-17 42-39 60-65m-58 126c1 31 8 56 21 75m232-104c-1 35-8 62-22 82" stroke="#D8C9E9" stroke-opacity=".62" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="137" cy="271" r="9" fill="#D6F46B"/>
+  <circle cx="505" cy="440" r="6" fill="#C0ABFF"/>
+  <path d="M117 430h61m-30-30v61m370-240h42m-21-21v42" stroke="#E9E0F2" stroke-opacity=".54" stroke-width="2" stroke-linecap="round"/>
+</svg>

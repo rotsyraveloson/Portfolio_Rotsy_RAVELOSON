@@ -4,6 +4,7 @@ import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
 import ContactForm from './ContactForm.astro';
 import type { Locale, PortfolioContent, ProjectCategory } from '../i18n/types';
+import { withBase } from '../utils/site-path';
 
 interface Props {
   content: PortfolioContent;
@@ -25,21 +26,21 @@ const jsonLd = [
       addressCountry: 'MG'
     },
     email: content.email,
-    url: new URL(alternateHome, Astro.site).toString(),
+    url: new URL(withBase(alternateHome), Astro.site).toString(),
     sameAs: [content.linkedin, content.github]
   },
   {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: `${content.name} — ${content.signature}`,
-    url: Astro.site?.toString(),
+    url: new URL(withBase('/'), Astro.site).toString(),
     inLanguage: ['fr', 'en']
   },
   {
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
     name: content.title,
-    url: new URL(Astro.url.pathname, Astro.site).toString(),
+    url: new URL(withBase(Astro.url.pathname), Astro.site).toString(),
     mainEntity: {
       '@type': 'Person',
       name: content.name,
@@ -84,7 +85,7 @@ const categoryClass: Record<ProjectCategory, string> = {
             </a>
             {
               content.resumeUrl !== 'TODO' ? (
-                <a class="button button-quiet" href={content.resumeUrl} download>
+                <a class="button button-quiet"                 href={withBase(content.resumeUrl)} download>
                   {content.hero.resumeCta}<span aria-hidden="true">↓</span>
                 </a>
               ) : (
@@ -107,69 +108,87 @@ const categoryClass: Record<ProjectCategory, string> = {
           </div>
         </div>
 
-        <div class="signature-panel" data-signature-panel data-mode="strategy">
-          <div class="panel-topline">
-            <span class="panel-status"><span></span> {content.signature}</span>
-            <div class="panel-switch" role="group" aria-label={content.hero.switchHint}>
-              <button
-                class="panel-switch-button is-active"
-                type="button"
-                aria-pressed="true"
-                data-panel-mode="strategy"
-              >{content.hero.strategy}</button>
-              <button
-                class="panel-switch-button"
-                type="button"
-                aria-pressed="false"
-                data-panel-mode="code"
-              >{content.hero.code}</button>
-            </div>
+        <div class="hero-scene">
+          <div class="hero-scene-glow" aria-hidden="true"></div>
+          <img
+            class="hero-character"
+            src={withBase('/images/hero-character.svg')}
+            alt=""
+            width="640"
+            height="760"
+            fetchpriority="high"
+          />
+          <div class="hero-orbit hero-orbit-one" aria-hidden="true"></div>
+          <div class="hero-orbit hero-orbit-two" aria-hidden="true"></div>
+          <div class="hero-scene-label hero-scene-label-top">
+            <span class="scene-label-dot"></span>
+            {locale === 'fr' ? 'FORME DIGITALE / 3D' : 'DIGITAL FORM / 3D'}
           </div>
-          <div class="panel-body">
-            <div class="strategy-view" data-panel-view="strategy">
-              <p class="panel-kicker">{content.hero.strategy}</p>
-              <h2>{locale === 'fr' ? 'Du besoin à la livraison.' : 'From need to delivery.'}</h2>
-              <div class="process-flow" aria-label={content.hero.process.join(' → ')}>
-                {
-                  content.hero.process.map((step, index) => (
-                    <div class="process-step">
-                      <span class="process-index">0{index + 1}</span>
-                      <span class="process-node">{step}</span>
-                      {index < content.hero.process.length - 1 && (
-                        <span class="process-arrow" aria-hidden="true">→</span>
-                      )}
-                    </div>
-                  ))
-                }
-              </div>
-              <p class="process-caption">
-                {locale === 'fr'
-                  ? 'Un parcours clair, de la compréhension du métier à la solution.'
-                  : 'A clear path from understanding the business to delivering a solution.'}
-              </p>
-            </div>
-            <div class="code-view" data-panel-view="code" hidden>
-              <div class="code-window-bar">
-                <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span>solution.ts</span>
-                <span class="code-language">TypeScript</span>
-              </div>
-              <pre aria-label={locale === 'fr' ? 'Exemple de code TypeScript' : 'TypeScript code example'}><code>{
-                content.hero.codeLines.map((line) => <span class="code-line">{line}</span>)
-              }</code></pre>
-              <p class="code-caption">
-                {locale === 'fr'
-                  ? 'Le besoin métier devient une solution construite.'
-                  : 'A business need becomes a working solution.'}
-              </p>
-            </div>
+          <div class="hero-scene-label hero-scene-label-side" aria-hidden="true">
+            <span>STRATEGY</span><i></i><span>DESIGN</span><i></i><span>CODE</span>
           </div>
-          <p class="panel-hint">{content.hero.switchHint}</p>
-          <span class="panel-decoration" aria-hidden="true"></span>
+          <div class="signature-panel" data-signature-panel data-mode="strategy">
+            <div class="panel-topline">
+              <span class="panel-status"><span></span> {content.signature}</span>
+              <div class="panel-switch" role="group" aria-label={content.hero.switchHint}>
+                <button
+                  class="panel-switch-button is-active"
+                  type="button"
+                  aria-pressed="true"
+                  data-panel-mode="strategy"
+                >{content.hero.strategy}</button>
+                <button
+                  class="panel-switch-button"
+                  type="button"
+                  aria-pressed="false"
+                  data-panel-mode="code"
+                >{content.hero.code}</button>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="strategy-view" data-panel-view="strategy">
+                <p class="panel-kicker">{content.hero.strategy}</p>
+                <h2>{locale === 'fr' ? 'Du besoin à la livraison.' : 'From need to delivery.'}</h2>
+                <div class="process-flow" aria-label={content.hero.process.join(' → ')}>
+                  {
+                    content.hero.process.map((step, index) => (
+                      <div class="process-step">
+                        <span class="process-index">0{index + 1}</span>
+                        <span class="process-node">{step}</span>
+                        {index < content.hero.process.length - 1 && (
+                          <span class="process-arrow" aria-hidden="true">→</span>
+                        )}
+                      </div>
+                    ))
+                  }
+                </div>
+                <p class="process-caption">
+                  {locale === 'fr'
+                    ? 'Un parcours clair, de la compréhension du métier à la solution.'
+                    : 'A clear path from understanding the business to delivering a solution.'}
+                </p>
+              </div>
+              <div class="code-view" data-panel-view="code" hidden>
+                <div class="code-window-bar">
+                  <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span>solution.ts</span>
+                  <span class="code-language">TypeScript</span>
+                </div>
+                <pre aria-label={locale === 'fr' ? 'Exemple de code TypeScript' : 'TypeScript code example'}><code>{
+                  content.hero.codeLines.map((line) => <span class="code-line">{line}</span>)
+                }</code></pre>
+                <p class="code-caption">
+                  {locale === 'fr'
+                    ? 'Le besoin métier devient une solution construite.'
+                    : 'A business need becomes a working solution.'}
+                </p>
+              </div>
+            </div>
+            <p class="panel-hint">{content.hero.switchHint}</p>
+            <span class="panel-decoration" aria-hidden="true"></span>
+          </div>
         </div>
       </div>
-      <div class="hero-orbit hero-orbit-one" aria-hidden="true"></div>
-      <div class="hero-orbit hero-orbit-two" aria-hidden="true"></div>
     </section>
 
     <section class="section-shell about-section" id="about" aria-labelledby="about-title">
@@ -179,11 +198,17 @@ const categoryClass: Record<ProjectCategory, string> = {
           <h2 id="about-title">{content.sections.aboutTitle}</h2>
         </div>
         <div class="about-grid">
-          <div class="portrait-placeholder" role="img" aria-label={content.sections.portraitPlaceholder}>
-            <div class="portrait-grid" aria-hidden="true"></div>
-            <span class="portrait-initials" aria-hidden="true">RR</span>
-            <span class="portrait-note">{content.sections.portraitPlaceholder}</span>
-            <span class="portrait-corner" aria-hidden="true"></span>
+          <div class="portrait-placeholder">
+            <img
+              src={withBase('/images/portrait.png')}
+              alt={locale === 'fr'
+                ? 'Portrait de Rotsy Evah Raveloson'
+                : 'Portrait of Rotsy Evah Raveloson'}
+              width="900"
+              height="1100"
+              loading="lazy"
+              decoding="async"
+            />
           </div>
           <div class="about-copy">
             <span class="section-index">01 / 04</span>
@@ -359,10 +384,9 @@ const categoryClass: Record<ProjectCategory, string> = {
                   </div>
                   <h3>{project.title}</h3>
                   <p>{project.summary}</p>
-                  <p class="project-todo">{content.sections.projectTodo}</p>
                   <a
                     class="text-link"
-                    href={`${projectPath}${project.slug}/`}
+                    href={withBase(`${projectPath}${project.slug}/`)}
                     aria-label={`${content.sections.projectCta}: ${project.title}`}
                   >
                     {content.sections.projectCta}<span aria-hidden="true">↗</span>

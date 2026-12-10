@@ -1,0 +1,259 @@
+{
+  "planHash": "9d5ae87fc6e77a218c79665c09ce43ff77eca3cbbfcdc5b6a968a9292f5656b1",
+  "phase": "standalone",
+  "recordedAtUtc": "2026-12-10T16:10:23.2643071Z",
+  "retryCount": 3,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 0,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "astro-check",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\n\r\n\u003E portfolio-rotsy-raveloson@0.0.1 check\r\n\u003E astro check\r\n\r\n\u001B[2m19:10:00\u001B[22m \u001B[34m[types]\u001B[39m Generated \u001B[2m87ms\u001B[22m\r\n\u001B[2m19:10:00\u001B[22m \u001B[34m[check]\u001B[39m Getting diagnostics for Astro files in C:\\Users\\ASUS ROG\\Documents\\GitHub\\Portfolio_Rotsy_RAVELOSON...\r\nResult (23 files): \r\n- 0 errors\r\n- 0 warnings\r\n- 0 hints\r\n\r\n",
+        "durationMs": 8674
+      },
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\n\r\n\u003E portfolio-rotsy-raveloson@0.0.1 test\r\n\u003E vitest run\r\n\r\n\r\n RUN  v5.1.2 C:/Users/ASUS ROG/Documents/GitHub/Portfolio_Rotsy_RAVELOSON\r\n\r\n\r\n Test Files  1 passed (1)\r\n      Tests  5 passed (5)\r\n   Start at  19:10:05\r\n   Duration  263ms (import 41%, transform 33%, worker 13%, tests 12%)\r\n\r\n",
+        "durationMs": 1280,
+        "testResults": {
+          "testFramework": "vitest",
+          "runnerDetectedFrom": "package_json",
+          "testsTotal": 5,
+          "testsPassed": 5,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": false
+        }
+      },
+      {
+        "name": "astro-build",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\n\r\n\u003E portfolio-rotsy-raveloson@0.0.1 build\r\n\u003E astro build\r\n\r\n\u001B[2m19:10:09\u001B[22m \u001B[34m[types]\u001B[39m Generated \u001B[2m86ms\u001B[22m\r\n\u001B[2m19:10:09\u001B[22m \u001B[34m[build]\u001B[39m output: \u001B[34m\u0022static\u0022\u001B[39m\r\n\u001B[2m19:10:09\u001B[22m \u001B[34m[build]\u001B[39m mode: \u001B[34m\u0022static\u0022\u001B[39m\r\n\u001B[2m19:10:09\u001B[22m \u001B[34m[build]\u001B[39m directory: \u001B[34mC:\\Users\\ASUS ROG\\Documents\\GitHub\\Portfolio_Rotsy_RAVELOSON\\dist\\\u001B[39m\r\n\u001B[2m19:10:09\u001B[22m \u001B[34m[build]\u001B[39m Collecting build info...\r\n\u001B[2m19:10:09\u001B[22m \u001B[34m[build]\u001B[39m \u001B[32m\u2713 Completed in 134ms.\u001B[39m\r\n\u001B[2m19:10:09\u001B[22m \u001B[34m[build]\u001B[39m Building static entrypoints...\r\n\u001B[2m19:10:10\u001B[22m \u001B[34m[vite]\u001B[39m \u001B[32m\u2713 built in 541ms\u001B[39m\r\n\u001B[2m19:10:10\u001B[22m \u001B[34m[vite]\u001B[39m \u001B[32m\u2713 built in 52ms\u001B[39m\r\n\u001B[2m19:10:10\u001B[22m \u001B[34m[build]\u001B[39m Rearranging server assets...\r\n\r\n\u001B[42m\u001B[30m generating static routes \u001B[39m\u001B[49m\r\n\u001B[2m19:10:10\u001B[22m   \u001B[34m\u251C\u2500\u001B[39m \u001B[2m/404.html\u001B[22m \u001B[2m(\u002B21ms)\u001B[22m \r\n\u001B[2m19:10:10\u001B[22m   \u001B[34m\u251C\u2500\u001B[39m \u001B[2m/en/privacy/index.html\u001B[22m \u001B[2m(\u002B10ms)\u001B[22m \r\n\u001B[2m19:10:10\u001B[22m   \u001B[34m\u251C\u2500\u001B[39m \u001B[2m/en/projects/plateforme-apprentissage/index.html\u001B[22m \u001B[2m(\u002B7ms)\u001B[22m \r\n\u001B[2m19:10:10\u001B[22m   \u001B[34m\u251C\u2500\u001B[39m \u001B[2m/en/projects/orchestration-processus/index.html\u001B[22m \u001B[2m(\u002B4ms)\u001B[22m \r\n\u001B[2m19:10:10\u001B[22m   \u001B[34m\u251C\u2500\u001B[39m \u001B[2m/en/projects/lavanty-marketplace/index.html\u001B[22m \u001B[2m(\u002B3ms)\u001B[22m \r\n\u001B[2m19:10:10\u001B[22m   \u001B[34m\u251C\u2500\u001B[39m \u001B[2m/en/index.html\u001B[22m \u001B[2m(\u002B11ms)\u001B[22m \r\n\u001B[2m19:10:10\u001B[22m   \u001B[34m\u251C\u2500\u001B[39m \u001B[2m/fr/confidentialite/index.html\u001B[22m \u001B[2m(\u002B8ms)\u001B[22m \r\n\u001B[2m19:10:10\u001B[22m   \u001B[34m\u251C\u2500\u001B[39m \u001B[2m/fr/projets/plateforme-apprentissage/index.html\u001B[22m \u001B[2m(\u002B4ms)\u001B[22m \r\n\u001B[2m19:10:10\u001B[22m   \u001B[34m\u251C\u2500\u001B[39m \u001B[2m/fr/projets/orchestration-processus/index.html\u001B[22m \u001B[2m(\u002B4ms)\u001B[22m \r\n\u001B[2m19:10:10\u001B[22m   \u001B[34m\u251C\u2500\u001B[39m \u001B[2m/fr/projets/lavanty-marketplace/index.html\u001B[22m \u001B[2m(\u002B4ms)\u001B[22m \r\n\u001B[2m19:10:10\u001B[22m   \u001B[34m\u251C\u2500\u001B[39m \u001B[2m/fr/index.html\u001B[22m \u001B[2m(\u002B5ms)\u001B[22m \r\n\u001B[2m19:10:10\u001B[22m   \u001B[34m\u251C\u2500\u001B[39m \u001B[2m/robots.txt\u001B[22m \u001B[2m(\u002B7ms)\u001B[22m \r\n\u001B[2m19:10:10\u001B[22m   \u001B[34m\u251C\u2500\u001B[39m \u001B[2m/index.html\u001B[22m \u001B[2m(\u002B5ms)\u001B[22m \r\n\u001B[2m19:10:10\u001B[22m \u001B[32m\u2713 Completed in 141ms.\r\n\u001B[39m\r\n\u001B[2m19:10:10\u001B[22m \u001B[34m[build]\u001B[39m \u001B[32m\u2713 Completed in 910ms.\u001B[39m\r\n\u001B[2m19:10:10\u001B[22m \u001B[34m[@astrojs/sitemap]\u001B[39m \u0060sitemap-index.xml\u0060 created at \u0060dist\u0060\r\n\u001B[2m19:10:10\u001B[22m \u001B[34m[build]\u001B[39m 12 page(s) built in \u001B[1m1.09s\u001B[22m\r\n\u001B[2m19:10:10\u001B[22m \u001B[34m[build]\u001B[39m \u001B[1mComplete!\u001B[22m\r\n",
+        "durationMs": 4250
+      },
+      {
+        "name": "french-homepage-responds",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n\u003C!DOCTYPE html\u003E\u003Chtml lang=\u0022fr\u0022\u003E\u003Chead\u003E\u003Cmeta charset=\u0022utf-8\u0022\u003E\u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1\u0022\u003E\u003Cmeta name=\u0022generator\u0022 content=\u0022Astro v7.4.14\u0022\u003E\u003Cmeta name=\u0022description\u0022 content=\u0022D\u00E9veloppeuse web full-stack et cheffe de projet digital \u00E0 Antananarivo, Madagascar. J\u2019aligne strat\u00E9gie et code pour concevoir des solutions web utiles.\u0022\u003E\u003Cmeta name=\u0022theme-color\u0022 content=\u0022#101a3a\u0022\u003E\u003Clink rel=\u0022canonical\u0022 href=\u0022https://rotsyraveloson.github.io/Portfolio_Rotsy_RAVELOSON/fr/\u0022\u003E\u003Clink rel=\u0022alternate\u0022 hreflang=\u0022fr\u0022 href=\u0022https://rotsyraveloson.github.io/Portfolio_Rotsy_RAVELOSON/fr/\u0022\u003E\u003Clink rel=\u0022alternate\u0022 hreflang=\u0022en\u0022 href=\u0022https://rotsyraveloson.github.io/Portfolio_Rotsy_RAVELOSON/en/\u0022\u003E\u003Clink rel=\u0022alternate\u0022 hreflang=\u0022x-default\u0022 href=\u0022https://rotsyraveloson.github.io/Portfolio_Rotsy_RAVELOSON/fr/\u0022\u003E\u003Clink rel=\u0022icon\u0022 type=\u0022image/svg\u002Bxml\u0022 href=\u0022/Portfolio_Rotsy_RAVELOSON/favicon.svg\u0022\u003E\u003Cmeta property=\u0022og:type\u0022 content=\u0022profile\u0022\u003E\u003Cmeta property=\u0022og:locale\u0022 content=\u0022fr_FR\u0022\u003E\u003Cmeta property=\u0022og:title\u0022 content=\u0022Rotsy Evah Raveloson | D\u00E9veloppeuse Web \u0026amp; Cheffe de projet digital\u0022\u003E\u003Cmeta property=\u0022og:description\u0022 content=\u0022D\u00E9veloppeuse web full-stack et cheffe de projet digital \u00E0 Antananarivo, Madagascar. J\u2019aligne strat\u00E9gie et code pour concevoir des solutions web utiles.\u0022\u003E\u003Cmeta property=\u0022og:url\u0022 content=\u0022https://rotsyraveloson.github.io/Portfolio_Rotsy_RAVELOSON/fr/\u0022\u003E\u003Cmeta property=\u0022og:image\u0022 content=\u0022https://rotsyraveloson.github.io/Portfolio_Rotsy_RAVELOSON/images/og-cover.svg\u0022\u003E\u003Cmeta property=\u0022og:image:width\u0022 content=\u00221200\u0022\u003E\u003Cmeta property=\u0022og:image:height\u0022 content=\u0022630\u0022\u003E\u003Cmeta property=\u0022og:image:alt\u0022 content=\u0022Code meets Strategy \u2014 Rotsy Evah Raveloson\u0022\u003E\u003Cmeta name=\u0022twitter:card\u0022 content=\u0022summary_large_image\u0022\u003E\u003Cmeta name=\u0022twitter:title\u0022 content=\u0022Rotsy Evah Raveloson | D\u00E9veloppeuse Web \u0026amp; Cheffe de projet digital\u0022\u003E\u003Cmeta name=\u0022twitter:description\u0022 content=\u0022D\u00E9veloppeuse web full-stack et cheffe de projet digital \u00E0 Antananarivo, Madagascar. J\u2019aligne strat\u00E9gie et code pour concevoir des solutions web utiles.\u0022\u003E\u003Cmeta name=\u0022twitter:image\u0022 content=\u0022https://rotsyraveloson.github.io/Portfolio_Rotsy_RAVELOSON/images/og-cover.svg\u0022\u003E\u003Ctitle\u003ERotsy Evah Raveloson | D\u00E9veloppeuse Web \u0026amp; Cheffe de projet digital\u003C/title\u003E\u003Cscript type=\u0022application/ld\u002Bjson\u0022\u003E[{\u0022@context\u0022:\u0022https://schema.org\u0022,\u0022@type\u0022:\u0022Person\u0022,\u0022name\u0022:\u0022Rotsy Evah Raveloson\u0022,\u0022jobTitle\u0022:\u0022D\u00E9veloppeuse Web \u0026 Cheffe de projet digital\u0022,\u0022address\u0022:{\u0022@type\u0022:\u0022PostalAddress\u0022,\u0022addressLocality\u0022:\u0022Antananarivo\u0022,\u0022addressCountry\u0022:\u0022MG\u0022},\u0022email\u0022:\u0022rotsyevahraveloson@gmail.com\u0022,\u0022url\u0022:\u0022https://rotsyraveloson.github.io/Portfolio_Rotsy_RAVELOSON/en/\u0022,\u0022sameAs\u0022:[\u0022https://www.linkedin.com/in/rotsyevah\u0022,\u0022https://github.com/rotsyraveloson\u0022]},{\u0022@context\u0022:\u0022https://schema.org\u0022,\u0022@type\u0022:\u0022WebSite\u0022,\u0022name\u0022:\u0022Rotsy Evah Raveloson \u2014 Code meets Strategy.\u0022,\u0022url\u0022:\u0022https://rotsyraveloson.github.io/Portfolio_Rotsy_RAVELOSON/\u0022,\u0022inLanguage\u0022:[\u0022fr\u0022,\u0022en\u0022]},{\u0022@context\u0022:\u0022https://schema.org\u0022,\u0022@type\u0022:\u0022ProfilePage\u0022,\u0022name\u0022:\u0022Rotsy Evah Raveloson | D\u00E9veloppeuse Web \u0026 Cheffe de projet digital\u0022,\u0022url\u0022:\u0022https://rotsyraveloson.github.io/Portfolio_Rotsy_RAVELOSON/fr/\u0022,\u0022mainEntity\u0022:{\u0022@type\u0022:\u0022Person\u0022,\u0022name\u0022:\u0022Rotsy Evah Raveloson\u0022,\u0022jobTitle\u0022:\u0022D\u00E9veloppeuse Web \u0026 Cheffe de projet digital\u0022}}]\u003C/script\u003E\u003Clink rel=\u0022stylesheet\u0022 href=\u0022/Portfolio_Rotsy_RAVELOSON/_astro/BaseLayout.ChbFpM0v.css\u0022\u003E\u003C/head\u003E\u003Cbody\u003E\u003Ca class=\u0022skip-link\u0022 href=\u0022#main-content\u0022\u003EAller au contenu\u003C/a\u003E\u003Cdiv id=\u0022top\u0022\u003E\u003C/div\u003E\u003Cheader class=\u0022site-header\u0022\u003E\u003Cdiv class=\u0022header-inner container\u0022\u003E\u003Ca class=\u0022brand\u0022 href=\u0022/Portfolio_Rotsy_RAVELOSON/fr/\u0022 aria-label=\u0022Rotsy Evah Raveloson \u2014 Code meets Strategy.\u0022\u003E\u003Cspan class=\u0022brand-mark\u0022 aria-hidden=\u0022true\u0022\u003ER\u003C/span\u003E\u003Cspan class=\u0022brand-copy\u0022\u003E\u003Cspan class=\u0022brand-name\u0022\u003ERotsy Evah Raveloson\u003C/span\u003E\u003Cspan class=\u0022brand-tagline\u0022\u003ECode meets Strategy.\u003C/span\u003E\u003C/span\u003E\u003C/a\u003E\u003Cbutton class=\u0022menu-toggle\u0022 type=\u0022button\u0022 aria-controls=\u0022primary-navigation\u0022 aria-expanded=\u0022false\u0022 aria-label=\u0022Ouvrir le menu\u0022 data-open-label=\u0022Ouvrir le menu\u0022 data-close-label=\u0022Fermer le menu\u0022 data-menu-toggle\u003E\u003Cspan\u003E\u003C/span\u003E\u003Cspan\u003E\u003C/span\u003E\u003C/button\u003E\u003Cnav id=\u0022primary-navigation\u0022 class=\u0022primary-navigation\u0022\n\u2026[truncated]",
+        "durationMs": 4486
+      },
+      {
+        "name": "english-homepage-responds",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n\u003C!DOCTYPE html\u003E\u003Chtml lang=\u0022en\u0022\u003E\u003Chead\u003E\u003Cmeta charset=\u0022utf-8\u0022\u003E\u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1\u0022\u003E\u003Cmeta name=\u0022generator\u0022 content=\u0022Astro v7.4.14\u0022\u003E\u003Cmeta name=\u0022description\u0022 content=\u0022Full-stack web developer and digital project manager in Antananarivo, Madagascar. I connect strategy and code to build useful web solutions.\u0022\u003E\u003Cmeta name=\u0022theme-color\u0022 content=\u0022#101a3a\u0022\u003E\u003Clink rel=\u0022canonical\u0022 href=\u0022https://rotsyraveloson.github.io/Portfolio_Rotsy_RAVELOSON/en/\u0022\u003E\u003Clink rel=\u0022alternate\u0022 hreflang=\u0022fr\u0022 href=\u0022https://rotsyraveloson.github.io/Portfolio_Rotsy_RAVELOSON/fr/\u0022\u003E\u003Clink rel=\u0022alternate\u0022 hreflang=\u0022en\u0022 href=\u0022https://rotsyraveloson.github.io/Portfolio_Rotsy_RAVELOSON/en/\u0022\u003E\u003Clink rel=\u0022alternate\u0022 hreflang=\u0022x-default\u0022 href=\u0022https://rotsyraveloson.github.io/Portfolio_Rotsy_RAVELOSON/fr/\u0022\u003E\u003Clink rel=\u0022icon\u0022 type=\u0022image/svg\u002Bxml\u0022 href=\u0022/Portfolio_Rotsy_RAVELOSON/favicon.svg\u0022\u003E\u003Cmeta property=\u0022og:type\u0022 content=\u0022profile\u0022\u003E\u003Cmeta property=\u0022og:locale\u0022 content=\u0022en_US\u0022\u003E\u003Cmeta property=\u0022og:title\u0022 content=\u0022Rotsy Evah Raveloson | Web Developer \u0026amp; Digital Project Manager\u0022\u003E\u003Cmeta property=\u0022og:description\u0022 content=\u0022Full-stack web developer and digital project manager in Antananarivo, Madagascar. I connect strategy and code to build useful web solutions.\u0022\u003E\u003Cmeta property=\u0022og:url\u0022 content=\u0022https://rotsyraveloson.github.io/Portfolio_Rotsy_RAVELOSON/en/\u0022\u003E\u003Cmeta property=\u0022og:image\u0022 content=\u0022https://rotsyraveloson.github.io/Portfolio_Rotsy_RAVELOSON/images/og-cover.svg\u0022\u003E\u003Cmeta property=\u0022og:image:width\u0022 content=\u00221200\u0022\u003E\u003Cmeta property=\u0022og:image:height\u0022 content=\u0022630\u0022\u003E\u003Cmeta property=\u0022og:image:alt\u0022 content=\u0022Code meets Strategy \u2014 Rotsy Evah Raveloson\u0022\u003E\u003Cmeta name=\u0022twitter:card\u0022 content=\u0022summary_large_image\u0022\u003E\u003Cmeta name=\u0022twitter:title\u0022 content=\u0022Rotsy Evah Raveloson | Web Developer \u0026amp; Digital Project Manager\u0022\u003E\u003Cmeta name=\u0022twitter:description\u0022 content=\u0022Full-stack web developer and digital project manager in Antananarivo, Madagascar. I connect strategy and code to build useful web solutions.\u0022\u003E\u003Cmeta name=\u0022twitter:image\u0022 content=\u0022https://rotsyraveloson.github.io/Portfolio_Rotsy_RAVELOSON/images/og-cover.svg\u0022\u003E\u003Ctitle\u003ERotsy Evah Raveloson | Web Developer \u0026amp; Digital Project Manager\u003C/title\u003E\u003Cscript type=\u0022application/ld\u002Bjson\u0022\u003E[{\u0022@context\u0022:\u0022https://schema.org\u0022,\u0022@type\u0022:\u0022Person\u0022,\u0022name\u0022:\u0022Rotsy Evah Raveloson\u0022,\u0022jobTitle\u0022:\u0022Web Developer \u0026 Digital Project Manager\u0022,\u0022address\u0022:{\u0022@type\u0022:\u0022PostalAddress\u0022,\u0022addressLocality\u0022:\u0022Antananarivo\u0022,\u0022addressCountry\u0022:\u0022MG\u0022},\u0022email\u0022:\u0022rotsyevahraveloson@gmail.com\u0022,\u0022url\u0022:\u0022https://rotsyraveloson.github.io/Portfolio_Rotsy_RAVELOSON/fr/\u0022,\u0022sameAs\u0022:[\u0022https://www.linkedin.com/in/rotsyevah\u0022,\u0022https://github.com/rotsyraveloson\u0022]},{\u0022@context\u0022:\u0022https://schema.org\u0022,\u0022@type\u0022:\u0022WebSite\u0022,\u0022name\u0022:\u0022Rotsy Evah Raveloson \u2014 Code meets Strategy.\u0022,\u0022url\u0022:\u0022https://rotsyraveloson.github.io/Portfolio_Rotsy_RAVELOSON/\u0022,\u0022inLanguage\u0022:[\u0022fr\u0022,\u0022en\u0022]},{\u0022@context\u0022:\u0022https://schema.org\u0022,\u0022@type\u0022:\u0022ProfilePage\u0022,\u0022name\u0022:\u0022Rotsy Evah Raveloson | Web Developer \u0026 Digital Project Manager\u0022,\u0022url\u0022:\u0022https://rotsyraveloson.github.io/Portfolio_Rotsy_RAVELOSON/en/\u0022,\u0022mainEntity\u0022:{\u0022@type\u0022:\u0022Person\u0022,\u0022name\u0022:\u0022Rotsy Evah Raveloson\u0022,\u0022jobTitle\u0022:\u0022Web Developer \u0026 Digital Project Manager\u0022}}]\u003C/script\u003E\u003Clink rel=\u0022stylesheet\u0022 href=\u0022/Portfolio_Rotsy_RAVELOSON/_astro/BaseLayout.ChbFpM0v.css\u0022\u003E\u003C/head\u003E\u003Cbody\u003E\u003Ca class=\u0022skip-link\u0022 href=\u0022#main-content\u0022\u003ESkip to content\u003C/a\u003E\u003Cdiv id=\u0022top\u0022\u003E\u003C/div\u003E\u003Cheader class=\u0022site-header\u0022\u003E\u003Cdiv class=\u0022header-inner container\u0022\u003E\u003Ca class=\u0022brand\u0022 href=\u0022/Portfolio_Rotsy_RAVELOSON/en/\u0022 aria-label=\u0022Rotsy Evah Raveloson \u2014 Code meets Strategy.\u0022\u003E\u003Cspan class=\u0022brand-mark\u0022 aria-hidden=\u0022true\u0022\u003ER\u003C/span\u003E\u003Cspan class=\u0022brand-copy\u0022\u003E\u003Cspan class=\u0022brand-name\u0022\u003ERotsy Evah Raveloson\u003C/span\u003E\u003Cspan class=\u0022brand-tagline\u0022\u003ECode meets Strategy.\u003C/span\u003E\u003C/span\u003E\u003C/a\u003E\u003Cbutton class=\u0022menu-toggle\u0022 type=\u0022button\u0022 aria-controls=\u0022primary-navigation\u0022 aria-expanded=\u0022false\u0022 aria-label=\u0022Open menu\u0022 data-open-label=\u0022Open menu\u0022 data-close-label=\u0022Close menu\u0022 data-menu-toggle\u003E\u003Cspan\u003E\u003C/span\u003E\u003Cspan\u003E\u003C/span\u003E\u003C/button\u003E\u003Cnav id=\u0022primary-navigation\u0022 class=\u0022primary-navigation\u0022 aria-label=\u0022Menu\u0022 data-primary-navigation\u003E\u003Cul class=\u0022nav-links\u0022\u003E\u003Cli\u003E\u003Ca \n\u2026[truncated]",
+        "durationMs": 4361
+      },
+      {
+        "name": "english-learning-project-responds",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n\u003C!DOCTYPE html\u003E\u003Chtml lang=\u0022en\u0022\u003E\u003Chead\u003E\u003Cmeta charset=\u0022utf-8\u0022\u003E\u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1\u0022\u003E\u003Cmeta name=\u0022generator\u0022 content=\u0022Astro v7.4.14\u0022\u003E\u003Cmeta name=\u0022description\u0022 content=\u0022Led the development of an e-learning platform bringing together learning management, multimedia courses, assessments, subscriptions, payments and AI-powered support.\u0022\u003E\u003Cmeta name=\u0022theme-color\u0022 content=\u0022#101a3a\u0022\u003E\u003Clink rel=\u0022canonical\u0022 href=\u0022https://rotsyraveloson.github.io/Portfolio_Rotsy_RAVELOSON/en/projects/plateforme-apprentissage/\u0022\u003E\u003Clink rel=\u0022alternate\u0022 hreflang=\u0022fr\u0022 href=\u0022https://rotsyraveloson.github.io/Portfolio_Rotsy_RAVELOSON/fr/projets/plateforme-apprentissage/\u0022\u003E\u003Clink rel=\u0022alternate\u0022 hreflang=\u0022en\u0022 href=\u0022https://rotsyraveloson.github.io/Portfolio_Rotsy_RAVELOSON/en/projects/plateforme-apprentissage/\u0022\u003E\u003Clink rel=\u0022alternate\u0022 hreflang=\u0022x-default\u0022 href=\u0022https://rotsyraveloson.github.io/Portfolio_Rotsy_RAVELOSON/fr/projets/plateforme-apprentissage/\u0022\u003E\u003Clink rel=\u0022icon\u0022 type=\u0022image/svg\u002Bxml\u0022 href=\u0022/Portfolio_Rotsy_RAVELOSON/favicon.svg\u0022\u003E\u003Cmeta property=\u0022og:type\u0022 content=\u0022profile\u0022\u003E\u003Cmeta property=\u0022og:locale\u0022 content=\u0022en_US\u0022\u003E\u003Cmeta property=\u0022og:title\u0022 content=\u0022Online learning platform | Rotsy Evah Raveloson\u0022\u003E\u003Cmeta property=\u0022og:description\u0022 content=\u0022Led the development of an e-learning platform bringing together learning management, multimedia courses, assessments, subscriptions, payments and AI-powered support.\u0022\u003E\u003Cmeta property=\u0022og:url\u0022 content=\u0022https://rotsyraveloson.github.io/Portfolio_Rotsy_RAVELOSON/en/projects/plateforme-apprentissage/\u0022\u003E\u003Cmeta property=\u0022og:image\u0022 content=\u0022https://rotsyraveloson.github.io/Portfolio_Rotsy_RAVELOSON/images/og-cover.svg\u0022\u003E\u003Cmeta property=\u0022og:image:width\u0022 content=\u00221200\u0022\u003E\u003Cmeta property=\u0022og:image:height\u0022 content=\u0022630\u0022\u003E\u003Cmeta property=\u0022og:image:alt\u0022 content=\u0022Code meets Strategy \u2014 Rotsy Evah Raveloson\u0022\u003E\u003Cmeta name=\u0022twitter:card\u0022 content=\u0022summary_large_image\u0022\u003E\u003Cmeta name=\u0022twitter:title\u0022 content=\u0022Online learning platform | Rotsy Evah Raveloson\u0022\u003E\u003Cmeta name=\u0022twitter:description\u0022 content=\u0022Led the development of an e-learning platform bringing together learning management, multimedia courses, assessments, subscriptions, payments and AI-powered support.\u0022\u003E\u003Cmeta name=\u0022twitter:image\u0022 content=\u0022https://rotsyraveloson.github.io/Portfolio_Rotsy_RAVELOSON/images/og-cover.svg\u0022\u003E\u003Ctitle\u003EOnline learning platform | Rotsy Evah Raveloson\u003C/title\u003E\u003Cscript type=\u0022application/ld\u002Bjson\u0022\u003E{\u0022@context\u0022:\u0022https://schema.org\u0022,\u0022@type\u0022:\u0022WebPage\u0022,\u0022name\u0022:\u0022Online learning platform | Rotsy Evah Raveloson\u0022,\u0022description\u0022:\u0022Led the development of an e-learning platform bringing together learning management, multimedia courses, assessments, subscriptions, payments and AI-powered support.\u0022,\u0022url\u0022:\u0022https://rotsyraveloson.github.io/Portfolio_Rotsy_RAVELOSON/en/projects/plateforme-apprentissage/\u0022,\u0022inLanguage\u0022:\u0022en\u0022,\u0022about\u0022:{\u0022@type\u0022:\u0022Person\u0022,\u0022name\u0022:\u0022Rotsy Evah Raveloson\u0022,\u0022jobTitle\u0022:\u0022Web Developer \u0026 Digital Project Manager\u0022}}\u003C/script\u003E\u003Clink rel=\u0022stylesheet\u0022 href=\u0022/Portfolio_Rotsy_RAVELOSON/_astro/BaseLayout.ChbFpM0v.css\u0022\u003E\u003C/head\u003E\u003Cbody\u003E\u003Ca class=\u0022skip-link\u0022 href=\u0022#main-content\u0022\u003ESkip to content\u003C/a\u003E\u003Cdiv id=\u0022top\u0022\u003E\u003C/div\u003E\u003Cheader class=\u0022site-header\u0022\u003E\u003Cdiv class=\u0022header-inner container\u0022\u003E\u003Ca class=\u0022brand\u0022 href=\u0022/Portfolio_Rotsy_RAVELOSON/en/\u0022 aria-label=\u0022Rotsy Evah Raveloson \u2014 Code meets Strategy.\u0022\u003E\u003Cspan class=\u0022brand-mark\u0022 aria-hidden=\u0022true\u0022\u003ER\u003C/span\u003E\u003Cspan class=\u0022brand-copy\u0022\u003E\u003Cspan class=\u0022brand-name\u0022\u003ERotsy Evah Raveloson\u003C/span\u003E\u003Cspan class=\u0022brand-tagline\u0022\u003ECode meets Strategy.\u003C/span\u003E\u003C/span\u003E\u003C/a\u003E\u003Cbutton class=\u0022menu-toggle\u0022 type=\u0022button\u0022 aria-controls=\u0022primary-navigation\u0022 aria-expanded=\u0022false\u0022 aria-label=\u0022Open menu\u0022 data-open-label=\u0022Open menu\u0022 data-close-label=\u0022Close menu\u0022 data-menu-toggle\u003E\u003Cspan\u003E\u003C/span\u003E\u003Cspan\u003E\u003C/span\u003E\u003C/button\u003E\u003Cnav id=\u0022primary-navigation\u0022 class=\u0022primary-navigation\u0022 aria-label=\u0022Menu\u0022 data-primary-navigation\u003E\u003Cul class=\u0022nav-links\u0022\u003E\u003Cli\u003E\u003Ca href=\u0022/Portfolio_Rotsy_RAVELOSON/en/#about\u0022 data-nav-link\u003EAbout\u003C/a\u003E\u003C/li\u003E\u003Cli\u003E\u003Ca href=\u0022/Portfolio_Rotsy_RAVELOSON/en/#expertise\u0022 data-nav-link\u003EExpertise\u003C/a\u003E\u003C/li\u003E\u003Cli\u003E\u003Ca href=\u0022/Portfolio_Rotsy_RAVELOSON/en/#journey\u0022 data-nav-link\u003E\n\u2026[truncated]",
+        "durationMs": 3863
+      }
+    ],
+    "executions": [
+      {
+        "source": "astro-check",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "check"
+        ],
+        "cwd": "C:\\Users\\ASUS ROG\\Documents\\GitHub\\Portfolio_Rotsy_RAVELOSON",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v26.14.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.21.3",
+        "cleanup": {
+          "RootProcessId": 23832,
+          "Completed": true,
+          "ProcessesObserved": 7,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "test"
+        ],
+        "cwd": "C:\\Users\\ASUS ROG\\Documents\\GitHub\\Portfolio_Rotsy_RAVELOSON",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v26.14.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.21.3",
+        "cleanup": {
+          "RootProcessId": 28732,
+          "Completed": true,
+          "ProcessesObserved": 9,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "astro-build",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "build"
+        ],
+        "cwd": "C:\\Users\\ASUS ROG\\Documents\\GitHub\\Portfolio_Rotsy_RAVELOSON",
+        "env": {
+          "SITE_URL": "https://rotsyraveloson.github.io",
+          "PAGES_BASE": "/Portfolio_Rotsy_RAVELOSON"
+        },
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v26.14.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.21.3",
+        "cleanup": {
+          "RootProcessId": 29684,
+          "Completed": true,
+          "ProcessesObserved": 10,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "french-homepage-responds",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "preview",
+          "--",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "4322"
+        ],
+        "cwd": "C:\\Users\\ASUS ROG\\Documents\\GitHub\\Portfolio_Rotsy_RAVELOSON",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v26.14.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.21.3",
+        "cleanup": {
+          "RootProcessId": 28964,
+          "Completed": true,
+          "ProcessesObserved": 9,
+          "ProcessesTerminated": 4,
+          "Failure": null
+        }
+      },
+      {
+        "source": "english-homepage-responds",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "preview",
+          "--",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "4322"
+        ],
+        "cwd": "C:\\Users\\ASUS ROG\\Documents\\GitHub\\Portfolio_Rotsy_RAVELOSON",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v26.14.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.21.3",
+        "cleanup": {
+          "RootProcessId": 25120,
+          "Completed": true,
+          "ProcessesObserved": 10,
+          "ProcessesTerminated": 5,
+          "Failure": null
+        }
+      },
+      {
+        "source": "english-learning-project-responds",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "preview",
+          "--",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "4322"
+        ],
+        "cwd": "C:\\Users\\ASUS ROG\\Documents\\GitHub\\Portfolio_Rotsy_RAVELOSON",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v26.14.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.21.3",
+        "cleanup": {
+          "RootProcessId": 26628,
+          "Completed": true,
+          "ProcessesObserved": 10,
+          "ProcessesTerminated": 5,
+          "Failure": null
+        }
+      }
+    ]
+  }
+}

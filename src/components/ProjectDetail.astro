@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
 import type { Locale, PortfolioContent, Project } from '../i18n/types';
+import { withBase } from '../utils/site-path';
 
 interface Props {
   content: PortfolioContent;
@@ -12,13 +13,13 @@ interface Props {
 }
 
 const { content, project, locale, alternateProject } = Astro.props;
-const home = locale === 'fr' ? '/fr/' : '/en/';
+const home = withBase(locale === 'fr' ? '/fr/' : '/en/');
 const projectCategories = project.categories.map(
   (category) => content.sections.projectFilters[category]
 );
 const projectTitle = `${project.title} | ${content.name}`;
 const projectDescription = project.summary;
-const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const canonical = new URL(withBase(Astro.url.pathname), Astro.site).toString();
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
@@ -58,7 +59,6 @@ const jsonLd = {
         </div>
         <h1>{project.title}</h1>
         <p class="project-detail-summary">{project.summary}</p>
-        <p class="project-todo">{content.sections.projectTodo}</p>
       </header>
 
       <div class="project-detail-art" aria-hidden="true">

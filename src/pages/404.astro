@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { fr } from '../i18n/fr';
 import { en } from '../i18n/en';
+import { withBase } from '../utils/site-path';
 ---
 
 <BaseLayout
@@ -21,10 +22,10 @@ import { en } from '../i18n/en';
     <span class="not-found-code" aria-hidden="true">404</span>
     <h1>{fr.notFound.heading}</h1>
     <p>{fr.notFound.body}</p>
-    <a class="button button-primary" href="/fr/">{fr.notFound.back}<span aria-hidden="true">↗</span></a>
+    <a class="button button-primary" href={withBase('/fr/')}>{fr.notFound.back}<span aria-hidden="true">↗</span></a>
     <div class="not-found-divider" aria-hidden="true"></div>
     <h2 lang="en">{en.notFound.heading}</h2>
     <p lang="en">{en.notFound.body}</p>
-    <a class="text-link" lang="en" href="/en/">{en.notFound.back}<span aria-hidden="true">↗</span></a>
+    <a class="text-link" lang="en" href={withBase('/en/')}>{en.notFound.back}<span aria-hidden="true">↗</span></a>
   </main>
 </BaseLayout>
