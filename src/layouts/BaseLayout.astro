@@ -1,0 +1,109 @@
+---
+import '../styles/global.css';
+import type { Locale } from '../i18n/types';
+
+interface Props {
+  title: string;
+  description: string;
+  locale: Locale;
+  alternateFr: string;
+  alternateEn: string;
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  locale,
+  alternateFr,
+  alternateEn,
+  jsonLd,
+  noindex = false
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const alternateFrUrl = new URL(alternateFr, Astro.site).toString();
+const alternateEnUrl = new URL(alternateEn, Astro.site).toString();
+const shareImage = new URL('/images/og-cover.svg', Astro.site).toString();
+const personSchema = {
+  '@type': 'Person',
+  name: 'Rotsy Evah Raveloson',
+  jobTitle:
+    locale === 'fr'
+      ? 'Développeuse Web & Cheffe de projet digital'
+      : 'Web Developer & Digital Project Manager',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Antananarivo',
+    addressCountry: 'MG'
+  },
+  email: 'rotsyevahraveloson@gmail.com',
+  url: new URL(alternateFr, Astro.site).toString(),
+  sameAs: [
+    'https://www.linkedin.com/in/rotsyevah',
+    'https://github.com/rotsyraveloson'
+  ]
+};
+const websiteSchema = {
+  '@type': 'WebSite',
+  name: 'Rotsy Evah Raveloson — Code meets Strategy',
+  url: Astro.site?.toString(),
+  inLanguage: ['fr', 'en']
+};
+const profileSchema = {
+  '@type': 'ProfilePage',
+  name: title,
+  url: canonical,
+  mainEntity: personSchema
+};
+const structuredData = jsonLd ?? [
+  { '@context': 'https://schema.org', ...personSchema },
+  { '@context': 'https://schema.org', ...websiteSchema },
+  { '@context': 'https://schema.org', ...profileSchema }
+];
+const serializedStructuredData = JSON.stringify(structuredData).replace(
+  /</g,
+  '\\u003c'
+);
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#101a3a" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="fr" href={alternateFrUrl} />
+    <link rel="alternate" hreflang="en" href={alternateEnUrl} />
+    <link rel="alternate" hreflang="x-default" href={alternateFrUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:locale" content={locale === 'fr' ? 'fr_FR' : 'en_US'} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Code meets Strategy — Rotsy Evah Raveloson" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={shareImage} />
+    <title>{title}</title>
+    <script type="application/ld+json" set:html={serializedStructuredData} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">
+      {locale === 'fr' ? 'Aller au contenu' : 'Skip to content'}
+    </a>
+    <slot />
+    <script>
+      import '../scripts/site.ts';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+---
+import ProjectDetail from '../../../components/ProjectDetail.astro';
+import { en } from '../../../i18n/en';
+
+export function getStaticPaths() {
+  return en.projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project }
+  }));
+}
+
+const { project } = Astro.props;
+const alternateProject = `/fr/projets/${project.slug}/`;
+---
+
+<ProjectDetail
+  content={en}
+  project={project}
+  locale="en"
+  alternateProject={alternateProject}
+/>

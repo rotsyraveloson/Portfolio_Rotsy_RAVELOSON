@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import { en } from '../../i18n/en';
+---
+
+<BaseLayout
+  title={en.privacy.title}
+  description={en.privacy.description}
+  locale="en"
+  alternateFr="/fr/confidentialite/"
+  alternateEn="/en/privacy/"
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: en.privacy.title,
+    description: en.privacy.description,
+    inLanguage: 'en'
+  }}
+>
+  <div id="top"></div>
+  <SiteHeader content={en} locale="en" alternateHome="/fr/confidentialite/" />
+  <main id="main-content" class="simple-page-main">
+    <article class="simple-page container">
+      <p class="eyebrow">{en.footer.privacy}</p>
+      <h1>{en.privacy.heading}</h1>
+      {en.privacy.body.map((paragraph) => <p>{paragraph}</p>)}
+      <a class="button button-primary" href="/en/">{en.privacy.back}<span aria-hidden="true">↗</span></a>
+    </article>
+  </main>
+  <SiteFooter content={en} locale="en" />
+</BaseLayout>

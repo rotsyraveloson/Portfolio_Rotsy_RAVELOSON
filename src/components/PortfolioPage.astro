@@ -1,0 +1,400 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import ContactForm from './ContactForm.astro';
+import type { Locale, PortfolioContent, ProjectCategory } from '../i18n/types';
+
+interface Props {
+  content: PortfolioContent;
+  locale: Locale;
+}
+
+const { content, locale } = Astro.props;
+const alternateHome = locale === 'fr' ? '/en/' : '/fr/';
+const projectPath = locale === 'fr' ? '/fr/projets/' : '/en/projects/';
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: content.name,
+    jobTitle: content.role,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Antananarivo',
+      addressCountry: 'MG'
+    },
+    email: content.email,
+    url: new URL(alternateHome, Astro.site).toString(),
+    sameAs: [content.linkedin, content.github]
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: `${content.name} — ${content.signature}`,
+    url: Astro.site?.toString(),
+    inLanguage: ['fr', 'en']
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    name: content.title,
+    url: new URL(Astro.url.pathname, Astro.site).toString(),
+    mainEntity: {
+      '@type': 'Person',
+      name: content.name,
+      jobTitle: content.role
+    }
+  }
+];
+const categoryClass: Record<ProjectCategory, string> = {
+  development: 'development',
+  analysis: 'analysis',
+  management: 'management'
+};
+---
+
+<BaseLayout
+  title={content.title}
+  description={content.description}
+  locale={locale}
+  alternateFr="/fr/"
+  alternateEn="/en/"
+  jsonLd={jsonLd}
+>
+  <div id="top"></div>
+  <SiteHeader content={content} locale={locale} alternateHome={alternateHome} />
+
+  <main id="main-content">
+    <section class="hero-section section-shell">
+      <div class="hero-grid container">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span>{content.hero.eyebrow}</p>
+          <h1>
+            {content.name}
+            <span class="hero-role">{content.role}</span>
+          </h1>
+          <p class="hero-tagline">{content.tagline}</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projects">
+              {content.hero.projectsCta}<span aria-hidden="true">↘</span>
+            </a>
+            <a class="button button-secondary" href="#contact">
+              {content.hero.contactCta}<span aria-hidden="true">↗</span>
+            </a>
+            {
+              content.resumeUrl !== 'TODO' ? (
+                <a class="button button-quiet" href={content.resumeUrl} download>
+                  {content.hero.resumeCta}<span aria-hidden="true">↓</span>
+                </a>
+              ) : (
+                <span
+                  class="button button-quiet button-disabled"
+                  aria-disabled="true"
+                  title={locale === 'fr' ? 'TODO : ajouter le fichier du CV' : 'TODO: add the CV file'}
+                >
+                  {content.hero.resumeCta}<span aria-hidden="true">↓</span>
+                  <small>TODO</small>
+                </span>
+              )
+            }
+          </div>
+          <div class="hero-meta">
+            <span class="availability-mark" aria-hidden="true"></span>
+            <span>{content.city}</span>
+            <span class="meta-divider" aria-hidden="true"></span>
+            <span>{content.signature}</span>
+          </div>
+        </div>
+
+        <div class="signature-panel" data-signature-panel data-mode="strategy">
+          <div class="panel-topline">
+            <span class="panel-status"><span></span> {content.signature}</span>
+            <div class="panel-switch" role="group" aria-label={content.hero.switchHint}>
+              <button
+                class="panel-switch-button is-active"
+                type="button"
+                aria-pressed="true"
+                data-panel-mode="strategy"
+              >{content.hero.strategy}</button>
+              <button
+                class="panel-switch-button"
+                type="button"
+                aria-pressed="false"
+                data-panel-mode="code"
+              >{content.hero.code}</button>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="strategy-view" data-panel-view="strategy">
+              <p class="panel-kicker">{content.hero.strategy}</p>
+              <h2>{locale === 'fr' ? 'Du besoin à la livraison.' : 'From need to delivery.'}</h2>
+              <div class="process-flow" aria-label={content.hero.process.join(' → ')}>
+                {
+                  content.hero.process.map((step, index) => (
+                    <div class="process-step">
+                      <span class="process-index">0{index + 1}</span>
+                      <span class="process-node">{step}</span>
+                      {index < content.hero.process.length - 1 && (
+                        <span class="process-arrow" aria-hidden="true">→</span>
+                      )}
+                    </div>
+                  ))
+                }
+              </div>
+              <p class="process-caption">
+                {locale === 'fr'
+                  ? 'Un parcours clair, de la compréhension du métier à la solution.'
+                  : 'A clear path from understanding the business to delivering a solution.'}
+              </p>
+            </div>
+            <div class="code-view" data-panel-view="code" hidden>
+              <div class="code-window-bar">
+                <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span>solution.ts</span>
+                <span class="code-language">TypeScript</span>
+              </div>
+              <pre aria-label={locale === 'fr' ? 'Exemple de code TypeScript' : 'TypeScript code example'}><code>{
+                content.hero.codeLines.map((line) => <span class="code-line">{line}</span>)
+              }</code></pre>
+              <p class="code-caption">
+                {locale === 'fr'
+                  ? 'Le besoin métier devient une solution construite.'
+                  : 'A business need becomes a working solution.'}
+              </p>
+            </div>
+          </div>
+          <p class="panel-hint">{content.hero.switchHint}</p>
+          <span class="panel-decoration" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="hero-orbit hero-orbit-one" aria-hidden="true"></div>
+      <div class="hero-orbit hero-orbit-two" aria-hidden="true"></div>
+    </section>
+
+    <section class="section-shell about-section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">{content.sections.aboutEyebrow}</p>
+          <h2 id="about-title">{content.sections.aboutTitle}</h2>
+        </div>
+        <div class="about-grid">
+          <div class="portrait-placeholder" role="img" aria-label={content.sections.portraitPlaceholder}>
+            <div class="portrait-grid" aria-hidden="true"></div>
+            <span class="portrait-initials" aria-hidden="true">RR</span>
+            <span class="portrait-note">{content.sections.portraitPlaceholder}</span>
+            <span class="portrait-corner" aria-hidden="true"></span>
+          </div>
+          <div class="about-copy">
+            <span class="section-index">01 / 04</span>
+            <h3>{content.sections.aboutHeading}</h3>
+            <p>{content.sections.aboutBody}</p>
+            <a class="text-link" href="#expertise">
+              {content.navigation.expertise}<span aria-hidden="true">↘</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell expertise-section" id="expertise" aria-labelledby="expertise-title">
+      <div class="container">
+        <div class="section-heading section-heading-wide">
+          <div>
+            <p class="eyebrow">{content.sections.expertiseEyebrow}</p>
+            <h2 id="expertise-title">{content.sections.expertiseTitle}</h2>
+          </div>
+          <span class="section-index">02 / 04</span>
+        </div>
+        <div class="pillars-grid">
+          {
+            content.sections.pillars.map((pillar, index) => (
+              <article class="pillar-card">
+                <span class="pillar-number">0{index + 1}</span>
+                <span class="pillar-mark" aria-hidden="true">
+                  {index === 0 ? '⌘' : index === 1 ? '⌕' : '↗'}
+                </span>
+                <h3>{pillar.title}</h3>
+                <p>{pillar.description}</p>
+                <span class="pillar-line" aria-hidden="true"></span>
+              </article>
+            ))
+          }
+        </div>
+        <div class="skills-block">
+          <div class="skills-title-row">
+            <h3>{content.sections.skillsTitle}</h3>
+            <span class="skills-title-note">{content.signature}</span>
+          </div>
+          <div class="skills-grid">
+            {
+              content.sections.skills.map((skillGroup) => (
+                <article class="skill-group">
+                  <h4>{skillGroup.group}</h4>
+                  <ul>
+                    {skillGroup.items.map((skill) => <li>{skill}</li>)}
+                  </ul>
+                </article>
+              ))
+            }
+          </div>
+          <div class="functional-skills">
+            <h3>{content.sections.functionalSkillsTitle}</h3>
+            <ul class="tag-list">
+              {content.sections.functionalSkills.map((skill) => <li>{skill}</li>)}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell journey-section" id="journey" aria-labelledby="journey-title">
+      <div class="container">
+        <div class="section-heading section-heading-wide">
+          <div>
+            <p class="eyebrow">{content.sections.journeyEyebrow}</p>
+            <h2 id="journey-title">{content.sections.journeyTitle}</h2>
+          </div>
+          <span class="section-index">03 / 04</span>
+        </div>
+        <div class="journey-grid">
+          <div>
+            <h3 class="subsection-title">{content.sections.experienceTitle}</h3>
+            <ol class="timeline">
+              {
+                content.experiences.map((experience, index) => (
+                  <li class="timeline-item">
+                    <span class="timeline-marker" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                    <article class="timeline-card">
+                      <p class="timeline-period">{experience.period}</p>
+                      <h4>{experience.role}</h4>
+                      <p class="timeline-organization">{experience.organization}</p>
+                      <ul class="timeline-bullets">
+                        {experience.bullets.map((bullet) => <li>{bullet}</li>)}
+                      </ul>
+                    </article>
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
+          <aside class="education-panel">
+            <h3 class="subsection-title">{content.sections.educationTitle}</h3>
+            <ol class="education-list">
+              {
+                content.sections.education.map((item) => (
+                  <li class="education-item">
+                    <span class="education-period">{item.period}</span>
+                    <h4>{item.degree}</h4>
+                    <p>{item.institution}</p>
+                  </li>
+                ))
+              }
+            </ol>
+            <div class="language-list">
+              <h3>{locale === 'fr' ? 'Langues' : 'Languages'}</h3>
+              <ul>
+                {locale === 'fr' ? (
+                  <>
+                    <li><span>Malagasy</span><span>Langue maternelle</span></li>
+                    <li><span>Français</span><span>Courant</span></li>
+                    <li><span>Anglais</span><span>C2</span></li>
+                  </>
+                ) : (
+                  <>
+                    <li><span>Malagasy</span><span>Native</span></li>
+                    <li><span>French</span><span>Fluent</span></li>
+                    <li><span>English</span><span>C2</span></li>
+                  </>
+                )}
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell projects-section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-heading section-heading-wide">
+          <div>
+            <p class="eyebrow">{content.sections.projectsEyebrow}</p>
+            <h2 id="projects-title">{content.sections.projectsTitle}</h2>
+          </div>
+          <span class="section-index">04 / 04</span>
+        </div>
+        <div class="project-filters" role="group" aria-label={content.sections.projectsEyebrow}>
+          {
+            (['all', 'development', 'analysis', 'management'] as const).map((filter, index) => (
+              <button
+                class:list={['filter-button', index === 0 && 'is-active']}
+                type="button"
+                aria-pressed={index === 0 ? 'true' : 'false'}
+                data-project-filter={filter}
+              >
+                {content.sections.projectFilters[filter]}
+              </button>
+            ))
+          }
+        </div>
+        <div class="projects-grid" data-project-grid>
+          {
+            content.projects.map((project, index) => (
+              <article
+                class="project-card"
+                data-project-categories={project.categories.map((category) => categoryClass[category]).join(' ')}
+              >
+                <div class:list={['project-art', `project-art-${index + 1}`]} aria-hidden="true">
+                  <span class="project-art-label">CASE / 0{index + 1}</span>
+                  <div class="project-art-shape"></div>
+                  <span class="project-art-mono">{project.categories.map((category) => category === 'management' ? 'P' : category === 'analysis' ? 'A' : 'D').join(' · ')}</span>
+                </div>
+                <div class="project-card-content">
+                  <div class="project-category-list">
+                    {project.categories.map((category) => (
+                      <span class={`category-pill category-${category}`}>
+                        {content.sections.projectFilters[category]}
+                      </span>
+                    ))}
+                  </div>
+                  <h3>{project.title}</h3>
+                  <p>{project.summary}</p>
+                  <p class="project-todo">{content.sections.projectTodo}</p>
+                  <a
+                    class="text-link"
+                    href={`${projectPath}${project.slug}/`}
+                    aria-label={`${content.sections.projectCta}: ${project.title}`}
+                  >
+                    {content.sections.projectCta}<span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">{content.sections.contactEyebrow}</p>
+          <h2 id="contact-title">{content.sections.contactTitle}</h2>
+          <p>{content.sections.contactIntro}</p>
+          <a class="contact-email" href={`mailto:${content.email}`}>{content.email}<span aria-hidden="true">↗</span></a>
+          <div class="social-links">
+            <a href={content.linkedin} target="_blank" rel="noopener noreferrer">
+              LinkedIn<span class="sr-only"> ({locale === 'fr' ? 'ouvre un nouvel onglet' : 'opens in a new tab'})</span><span aria-hidden="true">↗</span>
+            </a>
+            <a href={content.github} target="_blank" rel="noopener noreferrer">
+              GitHub<span class="sr-only"> ({locale === 'fr' ? 'ouvre un nouvel onglet' : 'opens in a new tab'})</span><span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+        <ContactForm content={content} />
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter content={content} locale={locale} />
+</BaseLayout>

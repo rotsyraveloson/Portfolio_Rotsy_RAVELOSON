@@ -1,0 +1,28 @@
+---
+import type { Locale, PortfolioContent } from '../i18n/types';
+
+interface Props {
+  content: PortfolioContent;
+  locale: Locale;
+}
+
+const { content, locale } = Astro.props;
+const privacyPath = locale === 'fr' ? '/fr/confidentialite/' : '/en/privacy/';
+---
+
+<footer class="site-footer">
+  <div class="footer-inner container">
+    <a class="footer-brand" href={locale === 'fr' ? '/fr/' : '/en/'}>
+      <span class="brand-mark" aria-hidden="true">R</span>
+      <span>{content.signature}</span>
+    </a>
+    <p class="footer-location">{content.city}</p>
+    <div class="footer-links">
+      <a href={privacyPath}>{content.footer.privacy}</a>
+      <a href="#top">{content.footer.backToTop} ↑</a>
+    </div>
+    <p class="footer-copyright">
+      © {new Date().getFullYear()} {content.name}. {content.footer.rights}
+    </p>
+  </div>
+</footer>

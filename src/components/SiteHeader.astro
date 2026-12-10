@@ -1,0 +1,100 @@
+---
+import type { Locale, PortfolioContent } from '../i18n/types';
+
+interface Props {
+  content: PortfolioContent;
+  locale: Locale;
+  alternateHome: string;
+}
+
+const { content, locale, alternateHome } = Astro.props;
+const navItems = [
+  { label: content.navigation.about, anchor: 'about' },
+  { label: content.navigation.expertise, anchor: 'expertise' },
+  { label: content.navigation.journey, anchor: 'journey' },
+  { label: content.navigation.projects, anchor: 'projects' },
+  { label: content.navigation.contact, anchor: 'contact' }
+];
+const home = locale === 'fr' ? '/fr/' : '/en/';
+---
+
+<header class="site-header">
+  <div class="header-inner container">
+    <a class="brand" href={home} aria-label={`${content.name} — ${content.signature}`}>
+      <span class="brand-mark" aria-hidden="true">R</span>
+      <span class="brand-copy">
+        <span class="brand-name">{content.name}</span>
+        <span class="brand-tagline">{content.signature}</span>
+      </span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-controls="primary-navigation"
+      aria-expanded="false"
+      aria-label={content.navigation.openMenu}
+      data-open-label={content.navigation.openMenu}
+      data-close-label={content.navigation.closeMenu}
+      data-menu-toggle
+    >
+      <span></span><span></span>
+    </button>
+
+    <nav
+      id="primary-navigation"
+      class="primary-navigation"
+      aria-label={content.navigation.menu}
+      data-primary-navigation
+    >
+      <ul class="nav-links">
+        {
+          navItems.map((item) => (
+            <li>
+              <a
+                href={`${home}#${item.anchor}`}
+                data-nav-link
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="header-actions">
+        <a
+          class="language-switch"
+          href={alternateHome}
+          hreflang={locale === 'fr' ? 'en' : 'fr'}
+          lang={locale === 'fr' ? 'en' : 'fr'}
+          aria-label={`${content.navigation.language}: ${locale === 'fr' ? 'English' : 'Français'}`}
+          data-locale-switch
+        >{locale === 'fr' ? 'EN' : 'FR'}</a>
+        <button
+          class="theme-toggle"
+          type="button"
+          aria-label={content.navigation.darkTheme}
+          title={content.navigation.theme}
+          data-theme-toggle
+          data-dark-label={content.navigation.darkTheme}
+          data-light-label={content.navigation.lightTheme}
+        >
+          <svg
+            class="theme-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"></circle>
+            <path
+              d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+            ></path>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>

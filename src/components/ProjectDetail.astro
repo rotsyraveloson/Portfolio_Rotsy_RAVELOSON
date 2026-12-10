@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import type { Locale, PortfolioContent, Project } from '../i18n/types';
+
+interface Props {
+  content: PortfolioContent;
+  project: Project;
+  locale: Locale;
+  alternateProject: string;
+}
+
+const { content, project, locale, alternateProject } = Astro.props;
+const home = locale === 'fr' ? '/fr/' : '/en/';
+const projectCategories = project.categories.map(
+  (category) => content.sections.projectFilters[category]
+);
+const projectTitle = `${project.title} | ${content.name}`;
+const projectDescription = project.summary;
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: projectTitle,
+  description: projectDescription,
+  url: canonical,
+  inLanguage: locale,
+  about: {
+    '@type': 'Person',
+    name: content.name,
+    jobTitle: content.role
+  }
+};
+---
+
+<BaseLayout
+  title={projectTitle}
+  description={projectDescription}
+  locale={locale}
+  alternateFr={locale === 'fr' ? Astro.url.pathname : alternateProject}
+  alternateEn={locale === 'en' ? Astro.url.pathname : alternateProject}
+  jsonLd={jsonLd}
+>
+  <div id="top"></div>
+  <SiteHeader content={content} locale={locale} alternateHome={alternateProject} />
+  <main id="main-content" class="project-detail-main">
+    <article class="project-detail container">
+      <a class="back-link" href={`${home}#projects`}>
+        <span aria-hidden="true">←</span>{content.projectPage.back}
+      </a>
+      <header class="project-detail-header">
+        <p class="eyebrow">{content.sections.projectsEyebrow}</p>
+        <div class="project-category-list">
+          {projectCategories.map((category, index) => (
+            <span class={`category-pill category-${project.categories[index]}`}>{category}</span>
+          ))}
+        </div>
+        <h1>{project.title}</h1>
+        <p class="project-detail-summary">{project.summary}</p>
+        <p class="project-todo">{content.sections.projectTodo}</p>
+      </header>
+
+      <div class="project-detail-art" aria-hidden="true">
+        <span>{content.signature}</span>
+        <div class="detail-art-grid"></div>
+        <span class="detail-art-index">CASE / {project.slug.toUpperCase()}</span>
+      </div>
+
+      <div class="case-study-grid">
+        <section>
+          <h2>{content.projectPage.context}</h2>
+          <p>{project.context}</p>
+        </section>
+        <section>
+          <h2>{content.projectPage.need}</h2>
+          <p>{project.need}</p>
+        </section>
+        <section>
+          <h2>{content.projectPage.role}</h2>
+          <p>{project.role}</p>
+        </section>
+        <section>
+          <h2>{content.projectPage.solution}</h2>
+          <p>{project.solution}</p>
+        </section>
+        <section>
+          <h2>{content.projectPage.technologies}</h2>
+          <ul class="tag-list">
+            {project.technologies.map((technology) => <li>{technology}</li>)}
+          </ul>
+        </section>
+        <section>
+          <h2>{content.projectPage.outcome}</h2>
+          <p>{project.outcome}</p>
+        </section>
+      </div>
+    </article>
+  </main>
+  <SiteFooter content={content} locale={locale} />
+</BaseLayout>

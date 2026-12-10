@@ -1,0 +1,113 @@
+---
+import type { PortfolioContent } from '../i18n/types';
+
+interface Props {
+  content: PortfolioContent;
+}
+
+const { content } = Astro.props;
+const labels = content.sections.form;
+const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+---
+
+<form
+  class="contact-form"
+  data-contact-form
+  data-access-key={accessKey}
+  data-sending={labels.sending}
+  data-success={labels.success}
+  data-error={labels.error}
+  data-required={labels.required}
+  data-invalid-email={labels.invalidEmail}
+  data-consent-required={labels.consentRequired}
+  data-email-fallback={labels.emailFallback}
+  data-recipient={content.email}
+  data-name-label={labels.name}
+  data-email-label={labels.email}
+  data-message-label={labels.message}
+  novalidate
+>
+  <div class="form-grid">
+    <div class="form-field">
+      <label for="contact-name">{labels.name}</label>
+      <input
+        id="contact-name"
+        name="name"
+        type="text"
+        autocomplete="name"
+        required
+        aria-describedby="name-error"
+      />
+      <span class="field-error" id="name-error"></span>
+    </div>
+    <div class="form-field">
+      <label for="contact-email">{labels.email}</label>
+      <input
+        id="contact-email"
+        name="email"
+        type="email"
+        autocomplete="email"
+        required
+        aria-describedby="email-error"
+      />
+      <span class="field-error" id="email-error"></span>
+    </div>
+    <div class="form-field form-field-wide">
+      <label for="contact-subject">{labels.subject}</label>
+      <input
+        id="contact-subject"
+        name="subject"
+        type="text"
+        required
+        aria-describedby="subject-error"
+      />
+      <span class="field-error" id="subject-error"></span>
+    </div>
+    <div class="form-field form-field-wide">
+      <label for="contact-message">{labels.message}</label>
+      <textarea
+        id="contact-message"
+        name="message"
+        rows="6"
+        required
+        aria-describedby="message-error"
+      ></textarea>
+      <span class="field-error" id="message-error"></span>
+    </div>
+  </div>
+
+  <div class="honeypot" aria-hidden="true">
+    <label for="contact-company">{labels.honeypotLabel}</label>
+    <input
+      id="contact-company"
+      type="text"
+      name="botcheck"
+      tabindex="-1"
+      autocomplete="off"
+    />
+  </div>
+
+  <div class="consent-row">
+    <input
+      id="contact-consent"
+      type="checkbox"
+      name="consent"
+      value="yes"
+      required
+      aria-describedby="consent-error"
+    />
+    <label for="contact-consent">{labels.consent}</label>
+  </div>
+  <span class="field-error" id="consent-error"></span>
+
+  <div class="form-submit-row">
+    <button class="button button-primary" type="submit" data-submit-button>
+      {labels.submit}
+      <span aria-hidden="true">↗</span>
+    </button>
+    <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+  </div>
+  <a class="email-fallback" href={`mailto:${content.email}`} data-email-fallback hidden>
+    {labels.emailFallback}
+  </a>
+</form>
