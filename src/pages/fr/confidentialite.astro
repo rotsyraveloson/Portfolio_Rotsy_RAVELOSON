@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import { fr } from '../../i18n/fr';
+import { withBase } from '../../utils/site-path';
 ---
 
 <BaseLayout
@@ -26,7 +27,7 @@ import { fr } from '../../i18n/fr';
       <p class="eyebrow">{fr.footer.privacy}</p>
       <h1>{fr.privacy.heading}</h1>
       {fr.privacy.body.map((paragraph) => <p>{paragraph}</p>)}
-      <a class="button button-primary" href="/fr/">{fr.privacy.back}<span aria-hidden="true">↗</span></a>
+      <a class="button button-primary" href={withBase('/fr/')}>{fr.privacy.back}<span aria-hidden="true">↗</span></a>
     </article>
   </main>
   <SiteFooter content={fr} locale="fr" />

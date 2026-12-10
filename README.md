@@ -1,6 +1,6 @@
 # Portfolio de Rotsy Evah Raveloson
 
-Portfolio bilingue (français/anglais) réalisé avec Astro, TypeScript strict et Tailwind CSS. Le site est généré en statique et prévu pour Vercel.
+Portfolio bilingue (français/anglais) réalisé avec Astro, TypeScript strict et Tailwind CSS. Le site est généré en statique et déployé sur GitHub Pages.
 
 ## Prérequis
 
@@ -46,35 +46,35 @@ Les tests vérifient l’alignement des slugs et catégories entre les langues.
 
 ## Formulaire Web3Forms
 
-1. Créer/configurer un formulaire dans [Web3Forms](https://web3forms.com/) en utilisant l’adresse de réception `rotsyevahraveloson@gmail.com`.
+1. Créer/configurer un formulaire dans [Web3Forms](https://web3forms.com/) avec l’adresse de réception `rotsyevahraveloson@gmail.com` et l’URL `https://rotsyraveloson.github.io/Portfolio_Rotsy_RAVELOSON/`.
 2. Copier la clé d’accès fournie dans `.env` sous `PUBLIC_WEB3FORMS_KEY`.
-3. Conserver cette variable dans les variables d’environnement de Vercel pour les environnements de prévisualisation et de production. La clé `PUBLIC_` est intégrée au JavaScript livré au navigateur, conformément au modèle Web3Forms.
+3. Pour GitHub Pages, ajouter cette clé dans **Settings → Secrets and variables → Actions** sous le nom `PUBLIC_WEB3FORMS_KEY`. Le workflow la fournit au build. La clé `PUBLIC_` est intégrée au JavaScript livré au navigateur, conformément au modèle Web3Forms.
 4. Tester avec une soumission réelle et confirmer la réception dans la boîte email. Sans clé valide, le formulaire n’affiche pas de succès et propose un lien email de secours.
 
 Le formulaire transmet nom, email, objet, message et consentement, et inclut un champ honeypot. Le traitement par le service est décrit dans la page de confidentialité; vérifier également les conditions de Web3Forms avant mise en production.
 
 ## URL canonique et SEO
 
-Définir `SITE_URL` à la racine du fichier `.env` en local et dans les variables d’environnement Vercel, par exemple `https://votre-domaine.example`. Cette variable unique sert à Astro, au sitemap, aux URL canoniques, aux alternates et aux données structurées. Remplacer la valeur d’exemple par le domaine réellement utilisé avant le déploiement.
+`SITE_URL` est l’origine du site, ici `https://rotsyraveloson.github.io`. Pour GitHub Pages, `PAGES_BASE` vaut `/Portfolio_Rotsy_RAVELOSON`; le workflow configure ces deux valeurs. Elles servent à Astro, au sitemap, aux URL canoniques, aux alternates et aux données structurées.
 
 Le build génère `sitemap-index.xml` et `robots.txt`. L’image Open Graph fournie est `public/images/og-cover.svg` (1200 × 630); mettre à jour ses dimensions ou métadonnées ensemble si elle est remplacée.
 
-## Déploiement sur Vercel
+## Déploiement sur GitHub Pages
 
-1. Importer le dépôt dans Vercel et garder le framework preset Astro.
-2. Configurer `SITE_URL` avec l’URL publique réelle et `PUBLIC_WEB3FORMS_KEY` avec la clé Web3Forms.
-3. Utiliser `npm ci` comme commande d’installation et `npm run build` comme commande de build. Astro produit le site statique dans `dist/`.
-4. Après le déploiement, vérifier `/fr/`, `/en/`, une page de projet dans chaque langue, `/robots.txt` et `/sitemap-index.xml`. Soumettre une fois le formulaire de production et confirmer la réception email.
+Le dépôt doit être public avec GitHub Free. Le workflow `.github/workflows/deploy.yml` vérifie le projet, construit le site et le publie après chaque push sur `main`. L’adresse prévue est `https://rotsyraveloson.github.io/Portfolio_Rotsy_RAVELOSON/`.
+
+1. Dans **Settings → Pages**, choisir **GitHub Actions** comme source de publication.
+2. Dans **Settings → Secrets and variables → Actions**, créer le secret `PUBLIC_WEB3FORMS_KEY` avec la clé obtenue auprès de Web3Forms.
+3. Fusionner les changements dans `main` ou lancer le workflow depuis l’onglet **Actions**.
+4. Après le déploiement, vérifier les pages `/fr/`, `/en/`, une étude de cas dans chaque langue, `/robots.txt` et `/sitemap-index.xml` sous le préfixe du dépôt. Envoyer un message de test et confirmer sa réception.
 
 ## Google Search Console
 
 1. Ajouter et vérifier la propriété de domaine ou d’URL dans [Google Search Console](https://search.google.com/search-console/).
-2. Après le déploiement, soumettre `https://votre-domaine.example/sitemap-index.xml`.
-3. Contrôler l’inspection des URL `/fr/` et `/en/`, les URL canoniques et les erreurs d’indexation.
+2. Après le déploiement, soumettre `https://rotsyraveloson.github.io/Portfolio_Rotsy_RAVELOSON/sitemap-index.xml`.
+3. Contrôler l’inspection des URL `/fr/` et `/en/` sous le préfixe du dépôt, les URL canoniques et les erreurs d’indexation.
 
 ## Informations à compléter
 
-- `resumeUrl` dans les deux fichiers de langue et le fichier CV correspondant dans `public/cv/`.
-- Portrait dans la section À propos.
-- Dates exactes de l’expérience Lavanty.online.
-- Technologies, visuels et résultats publiables des projets, avec vérification de leur caractère non confidentiel.
+- Créer le secret `PUBLIC_WEB3FORMS_KEY` dans les paramètres GitHub Actions.
+- Tester le formulaire après le premier déploiement et confirmer la réception du message.

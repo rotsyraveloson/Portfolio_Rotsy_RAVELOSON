@@ -4,6 +4,7 @@ import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
 import ContactForm from './ContactForm.astro';
 import type { Locale, PortfolioContent, ProjectCategory } from '../i18n/types';
+import { withBase } from '../utils/site-path';
 
 interface Props {
   content: PortfolioContent;
@@ -25,21 +26,21 @@ const jsonLd = [
       addressCountry: 'MG'
     },
     email: content.email,
-    url: new URL(alternateHome, Astro.site).toString(),
+    url: new URL(withBase(alternateHome), Astro.site).toString(),
     sameAs: [content.linkedin, content.github]
   },
   {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: `${content.name} — ${content.signature}`,
-    url: Astro.site?.toString(),
+    url: new URL(withBase('/'), Astro.site).toString(),
     inLanguage: ['fr', 'en']
   },
   {
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
     name: content.title,
-    url: new URL(Astro.url.pathname, Astro.site).toString(),
+    url: new URL(withBase(Astro.url.pathname), Astro.site).toString(),
     mainEntity: {
       '@type': 'Person',
       name: content.name,
@@ -84,7 +85,7 @@ const categoryClass: Record<ProjectCategory, string> = {
             </a>
             {
               content.resumeUrl !== 'TODO' ? (
-                <a class="button button-quiet" href={content.resumeUrl} download>
+                <a class="button button-quiet"                 href={withBase(content.resumeUrl)} download>
                   {content.hero.resumeCta}<span aria-hidden="true">↓</span>
                 </a>
               ) : (
@@ -111,7 +112,7 @@ const categoryClass: Record<ProjectCategory, string> = {
           <div class="hero-scene-glow" aria-hidden="true"></div>
           <img
             class="hero-character"
-            src="/images/hero-character.svg"
+            src={withBase('/images/hero-character.svg')}
             alt=""
             width="640"
             height="760"
@@ -199,7 +200,7 @@ const categoryClass: Record<ProjectCategory, string> = {
         <div class="about-grid">
           <div class="portrait-placeholder">
             <img
-              src="/images/portrait.png"
+              src={withBase('/images/portrait.png')}
               alt={locale === 'fr'
                 ? 'Portrait de Rotsy Evah Raveloson'
                 : 'Portrait of Rotsy Evah Raveloson'}
@@ -385,7 +386,7 @@ const categoryClass: Record<ProjectCategory, string> = {
                   <p>{project.summary}</p>
                   <a
                     class="text-link"
-                    href={`${projectPath}${project.slug}/`}
+                    href={withBase(`${projectPath}${project.slug}/`)}
                     aria-label={`${content.sections.projectCta}: ${project.title}`}
                   >
                     {content.sections.projectCta}<span aria-hidden="true">↗</span>

@@ -1,5 +1,6 @@
 ---
 import type { Locale, PortfolioContent } from '../i18n/types';
+import { withBase } from '../utils/site-path';
 
 interface Props {
   content: PortfolioContent;
@@ -7,12 +8,14 @@ interface Props {
 }
 
 const { content, locale } = Astro.props;
-const privacyPath = locale === 'fr' ? '/fr/confidentialite/' : '/en/privacy/';
+const privacyPath = withBase(
+  locale === 'fr' ? '/fr/confidentialite/' : '/en/privacy/'
+);
 ---
 
 <footer class="site-footer">
   <div class="footer-inner container">
-    <a class="footer-brand" href={locale === 'fr' ? '/fr/' : '/en/'}>
+    <a class="footer-brand" href={withBase(locale === 'fr' ? '/fr/' : '/en/')}>
       <span class="brand-mark" aria-hidden="true">R</span>
       <span>{content.signature}</span>
     </a>

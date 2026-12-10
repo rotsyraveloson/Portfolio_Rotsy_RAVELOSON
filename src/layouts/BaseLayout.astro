@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import type { Locale } from '../i18n/types';
+import { withBase } from '../utils/site-path';
 
 interface Props {
   title: string;
@@ -21,10 +22,10 @@ const {
   jsonLd,
   noindex = false
 } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site).toString();
-const alternateFrUrl = new URL(alternateFr, Astro.site).toString();
-const alternateEnUrl = new URL(alternateEn, Astro.site).toString();
-const shareImage = new URL('/images/og-cover.svg', Astro.site).toString();
+const canonical = new URL(withBase(Astro.url.pathname), Astro.site).toString();
+const alternateFrUrl = new URL(withBase(alternateFr), Astro.site).toString();
+const alternateEnUrl = new URL(withBase(alternateEn), Astro.site).toString();
+const shareImage = new URL(withBase('/images/og-cover.svg'), Astro.site).toString();
 const personSchema = {
   '@type': 'Person',
   name: 'Rotsy Evah Raveloson',
@@ -38,7 +39,7 @@ const personSchema = {
     addressCountry: 'MG'
   },
   email: 'rotsyevahraveloson@gmail.com',
-  url: new URL(alternateFr, Astro.site).toString(),
+  url: new URL(withBase(alternateFr), Astro.site).toString(),
   sameAs: [
     'https://www.linkedin.com/in/rotsyevah',
     'https://github.com/rotsyraveloson'
@@ -47,7 +48,7 @@ const personSchema = {
 const websiteSchema = {
   '@type': 'WebSite',
   name: 'Rotsy Evah Raveloson — Code meets Strategy',
-  url: Astro.site?.toString(),
+  url: new URL(withBase('/'), Astro.site).toString(),
   inLanguage: ['fr', 'en']
 };
 const profileSchema = {
@@ -80,7 +81,7 @@ const serializedStructuredData = JSON.stringify(structuredData).replace(
     <link rel="alternate" hreflang="fr" href={alternateFrUrl} />
     <link rel="alternate" hreflang="en" href={alternateEnUrl} />
     <link rel="alternate" hreflang="x-default" href={alternateFrUrl} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <meta property="og:type" content="profile" />
     <meta property="og:locale" content={locale === 'fr' ? 'fr_FR' : 'en_US'} />
     <meta property="og:title" content={title} />
