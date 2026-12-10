@@ -27,7 +27,7 @@ jobs:
           build-cmd: npm run check && npm test && npm run build
         env:
           SITE_URL: https://rotsyraveloson.github.io
-          PAGES_BASE: /Portfolio_Rotsy_RAVELOSON
+          PAGES_BASE: /
           PUBLIC_WEB3FORMS_KEY: ${{ secrets.PUBLIC_WEB3FORMS_KEY }}
 
   deploy:
