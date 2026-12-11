@@ -237,7 +237,7 @@ export const fr: PortfolioContent = {
       ]
     },
     {
-      role: 'Cheffe de projet IT',
+      role: 'Développeuse web et cheffe de projet',
       organization: 'NS Languages',
       period: 'Février – septembre 2026',
       bullets: [
@@ -249,7 +249,7 @@ export const fr: PortfolioContent = {
       ]
     },
     {
-      role: 'Stagiaire à la Direction des Systèmes d’Information',
+      role: 'Stagiaire développeuse web full-stack, DSI',
       organization: 'Orange Madagascar',
       period: 'Septembre 2025 – janvier 2026',
       bullets: [
