@@ -237,7 +237,7 @@ export const en: PortfolioContent = {
       ]
     },
     {
-      role: 'IT Project Manager',
+      role: 'Web Developer & Project Manager',
       organization: 'NS Languages',
       period: 'February – September 2026',
       bullets: [
@@ -249,7 +249,7 @@ export const en: PortfolioContent = {
       ]
     },
     {
-      role: 'Intern, Information Systems Department',
+      role: 'Full-Stack Web Developer Intern, Information Systems Department',
       organization: 'Orange Madagascar',
       period: 'September 2025 – January 2026',
       bullets: [
